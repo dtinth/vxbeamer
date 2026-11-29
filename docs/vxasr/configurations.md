@@ -1,6 +1,6 @@
 # Model configurations
 
-The raw results behind the notes below are in the {doc}`vendor notes <asr-vendor-notes>`; `vxasr` is described on its own {doc}`page <vxasr>`.
+Every configuration `vxasr` ships, what it needs, and how they compare. A server picks from these; see {doc}`../server/models`. The raw results behind the notes below are in the {doc}`vendor notes <vendor-notes>`.
 
 A configuration is a provider, a model, and the post-processing chain applied to it. Post-processing is part of a configuration's identity rather than a request flag, so a model raw and the same model with Groq formatting are two separately selectable configurations that can be compared on equal terms:
 
@@ -53,26 +53,4 @@ Ids contain `+`, which decodes to a space in a query string, so clients must URL
 
 By default a configuration is selectable once the environment carries every credential it needs — which means `mock/mock`, needing none, is always selectable. Set `ASR_CONFIGURATIONS` to pin the list down explicitly. Requests naming an unknown or disabled configuration are closed with code `1008`, and one named without its credentials with `1011` (a server misconfiguration), before any message is created.
 
-## Discovering them
-
-`GET /asr/configurations` returns the selectable set, so a client does not have to hardcode the table above:
-
-```json
-{
-  "primaryConfigurationId": "qwen-omni/qwen3.5-omni-flash-realtime-2026-03-15",
-  "configurations": [
-    {
-      "id": "qwen-omni/qwen3.5-omni-flash-realtime-2026-03-15",
-      "label": "Qwen3.5-Omni-Flash Realtime (2026-03-15, raw)",
-      "providerId": "qwen-omni",
-      "model": "qwen3.5-omni-flash-realtime-2026-03-15",
-      "postProcessing": [],
-      "configured": true
-    }
-  ]
-}
-```
-
-Every listed `id` is one `/ws` accepts in `?configuration=`, which is what makes this list usable as a fan-out plan: an eval opens one socket per entry. `primaryConfigurationId` names the configuration the primary path uses; it is listed alongside the rest, since it competes on the same terms.
-
-`configured` is almost always true — a configuration normally earns its place here by being credentialled. It is false only where an `ASR_CONFIGURATIONS` entry (or the default, which is always listed) was named without its credentials; such an entry is shown rather than hidden so the gap is visible, but connecting to it would close immediately. The response never carries credentials — not their values, and not the names of the missing variables either; the `/ws` close reason is where an operator reads which one to set.
+A client can ask a running server which of these it serves; see {doc}`../protocol/evaluation`.

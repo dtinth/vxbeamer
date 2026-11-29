@@ -10,13 +10,13 @@ GET /sse?access_token=<token>
 
 `EventSource` cannot set headers, so the token goes in the query string. An `Authorization: Bearer` header also works for clients that can send one.
 
-Every event is a single `data:` line holding one JSON object with a `type` field. Events carry no `event:` name and no `id:`. The backend also writes a `: keepalive` comment every 15 seconds so proxies do not close an idle stream; an SSE client ignores it.
+Every event is a single `data:` line holding one JSON object with a `type` field. Events carry no `event:` name and no `id:`. The server also writes a `: keepalive` comment every 15 seconds so proxies do not close an idle stream; an SSE client ignores it.
 
 ## Events
 
 ### `snapshot`
 
-The first event on every connection: every message the backend currently holds for the subject, oldest first.
+The first event on every connection: every message the server currently holds for the subject, oldest first.
 
 ```json
 {

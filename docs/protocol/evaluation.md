@@ -7,7 +7,7 @@ It takes the same audio as the {doc}`recording socket <recording>` and differs i
 ## Opening the socket
 
 ```
-wss://<backend>/asr/eval?access_token=<token>&configuration=<id>
+wss://<server>/asr/eval?access_token=<token>&configuration=<id>
 ```
 
 `access_token` and `configuration` work as they do on `/ws`. There is no `reference_id` or `client_id`. To compare several configurations, open one socket for each.
@@ -37,7 +37,7 @@ wss://<backend>/asr/eval?access_token=<token>&configuration=<id>
 
 The client sends PCM binary frames and a `{ "type": "stop" }` text frame, exactly as on `/ws`, paced the same way.
 
-The backend sends JSON text frames:
+The server sends JSON text frames:
 
 `{ "type": "ready", "configurationId": "…" }`
 : The vendor session is open. Wait for this before sending audio.
@@ -61,9 +61,9 @@ As on `/ws`, a configuration the server will not serve closes the socket with `1
 
 ## Picking a winner
 
-The backend forgets an eval run as soon as its socket closes. To make one configuration's transcript the message's answer, the client sends it back with `POST /messages/:id/winner`; see {doc}`messages`.
+The server forgets an eval run as soon as its socket closes. To make one configuration's transcript the message's answer, the client sends it back with `POST /messages/:id/winner`; see {doc}`messages`.
 
 ```{seealso}
 - {doc}`recording`
-- {doc}`../asr-configurations`
+- {doc}`../vxasr/configurations`
 ```

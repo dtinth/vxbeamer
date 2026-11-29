@@ -12,56 +12,60 @@ vxbeamer uses a different workflow: It uses [Qwen3.5 Omni](https://qwen.ai/blog?
 
 The frontend is a PWA that can be added to the home screen. Tap the record button to transcribe, swipe right to broadcast a transcription as an event (for custom integrations), and swipe left to delete it.
 
-This project is primarily for personal use and is not designed to be particularly flexible. That said, the setup is documented here: start with {doc}`getting-started`.
+This project is primarily for personal use and is not designed to be particularly flexible. That said, it is documented here.
 
-## Architecture
+## How it fits together
 
 ```{image} images/architecture.png
 :alt: vxbeamer architecture diagram including desktop app
 ```
 
-- **Frontend** — React PWA (`apps/website`), deployed statically (hosted on Vercel)
-- **Backend** — Node.js/Hono server (`apps/backend`), deployed via Docker (self-hosted)
-- **Desktop app** — Tauri desktop client (`apps/desktop`) that receives backend events and integrates with the local machine (basically, it’s the frontend web app with extra desktop integrations)
-- **ASR** — any of the providers on the {doc}`asr-configurations` page. The default is `qwen` (Qwen3-ASR-Flash Realtime via DashScope, Alibaba Cloud); the overview above describes Qwen Omni Realtime, which `ASR_PROVIDER=qwen-omni` selects
-- **Post-processing** — optional; gpt-oss-120b via Groq, for configurations whose output needs formatting cleanup (not needed for Qwen Omni Realtime; the default configuration uses it when `GROQ_API_KEY` is set)
+- **The server** (`apps/backend`) does the transcribing. It is self-hosted: there is no public instance.
+- **The web app** (`apps/website`) records and shows transcripts. One hosted copy, at [vxbeamer.vercel.app](https://vxbeamer.vercel.app), connects to whichever server it is paired with.
+- **`vxasr`** (`packages/vxasr`) is the library inside the server that talks to the speech-recognition vendors. It is published on npm for use in other projects.
 
-The code lives at [dtinth/vxbeamer](https://github.com/dtinth/vxbeamer). Under `apps/` are the backend, the website, the desktop app and the Android and Wear OS apps; `packages/vxasr` is the ASR client the backend uses.
+## Where to start
+
+{doc}`Using vxbeamer <use/index>`
+: You want to record and transcribe. Get access to a server, pair the web app, and use it.
+
+{doc}`Running a server <server/index>`
+: You want to host vxbeamer for yourself, or for people you know.
+
+{doc}`Building a client <protocol/index>`
+: You want to send audio to a vxbeamer server, or act on its transcripts, from your own code.
+
+{doc}`The vxasr library <vxasr/index>`
+: You want vxbeamer's speech-recognition clients in another project, without the server.
+
+The code lives at [dtinth/vxbeamer](https://github.com/dtinth/vxbeamer).
 
 ```{toctree}
-:caption: Guide
+:caption: Use
 :maxdepth: 2
 
-getting-started
-authentication
-configuration
-api
+use/index
 ```
 
 ```{toctree}
-:caption: Protocol
+:caption: Run a server
+:maxdepth: 2
+
+server/index
+```
+
+```{toctree}
+:caption: Build a client
 :maxdepth: 2
 
 protocol/index
 ```
 
 ```{toctree}
-:caption: Speech recognition
+:caption: Library
 :maxdepth: 2
 
-asr-configurations
-vxasr
-asr-vendor-notes
-```
-
-```{toctree}
-:caption: Apps
-:maxdepth: 2
-
-apps/backend
-apps/website
-apps/desktop
-apps/watch
+vxasr/index
 ```
 
 ```{toctree}

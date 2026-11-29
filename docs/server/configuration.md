@@ -1,6 +1,6 @@
 # Configuration
 
-The backend is configured with environment variables.
+The server is configured with environment variables.
 
 | Variable                             | Required         | Description                                                                                                                                                                                           |
 | ------------------------------------ | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -39,7 +39,7 @@ The backend is configured with environment variables.
 
 ## Eval storage
 
-Where eval **votes** and **eval-sets** are saved. The backend only signs upload URLs; the browser uploads directly to the bucket, so recordings never pass through the server and no bucket credential ever reaches a browser. Setting `EVAL_STORAGE_BUCKET` turns the feature on; without it, evals still run and winners still apply, they are just not recorded.
+Where eval **votes** and **eval-sets** are saved. The server only signs upload URLs; the browser uploads directly to the bucket, so recordings never pass through the server and no bucket credential ever reaches a browser. Setting `EVAL_STORAGE_BUCKET` turns the feature on; without it, evals still run and winners still apply, they are just not recorded.
 
 | Variable                         | Required    | Description                                                           |
 | -------------------------------- | ----------- | --------------------------------------------------------------------- |

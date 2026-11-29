@@ -39,6 +39,13 @@ api
 ```
 
 ```{toctree}
+:caption: Protocol
+:maxdepth: 2
+
+protocol/index
+```
+
+```{toctree}
 :caption: Speech recognition
 :maxdepth: 2
 

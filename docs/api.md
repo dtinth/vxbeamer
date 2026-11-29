@@ -26,28 +26,14 @@ The backend exposes a REST + SSE + WebSocket API on port 8787 (`PORT`). All endp
 
 `POST /pair/codes` returns `{ code, link, svg, expires_in }`. `POST /auth/pair` takes `{ code }` and answers 401 for an invalid or expired code and 429 when rate-limited; see {ref}`pairing-a-client`.
 
-`POST /messages/:id/winner` takes `{ configurationId, transcript }` and replies with `{ ok: true, upload }`. When eval storage is configured, `upload` carries presigned PUT URLs for this pick's vote and eval-set; it is `null` otherwise. Signing is offline, so the URLs come back with the winner rather than costing a second round-trip — and because the winner is applied before they are minted, storage being unavailable can never fail the pick.
+## Details
 
-## SSE events
+The {doc}`protocol/index` section describes how the endpoints fit together, with the exact payloads:
 
-Connect to `/sse` to receive real-time events. Pass `?events=<type>` to filter, e.g. `?events=swiped` to receive only swipe events (the initial snapshot is skipped when a filter is active).
+- `/ws`: {doc}`protocol/recording`
+- `/sse`: {doc}`protocol/events`
+- `/messages` and the message object: {doc}`protocol/messages`
+- `/asr/eval` and `/asr/configurations`: {doc}`protocol/evaluation`
+- `WEBHOOK_URL`: {doc}`protocol/webhook`
 
-| Event type | Description                                                      |
-| ---------- | ---------------------------------------------------------------- |
-| `snapshot` | Initial state — all current messages                             |
-| `created`  | A new recording session started                                  |
-| `updated`  | Transcript updated (partial or final)                            |
-| `deleted`  | A message was deleted                                            |
-| `swiped`   | A message was swiped right (`eventId` is unique per swipe event) |
-
-## WebSocket protocol
-
-Connect to `/ws?access_token=<token>`. Send raw PCM audio as binary frames (16 kHz, 16-bit signed, mono, little-endian). Send `{ "type": "stop" }` as a text frame to end the session gracefully.
-
-Optionally add `?configuration=<id>` to transcribe with a specific **model configuration** instead of the default one. Omit it and the session uses the configured default.
-
-Two more optional query parameters: `reference_id`, an id of your choosing that is stored on the message as `referenceId`, and `client_id`, an id a client makes up for each launch, which lets a provider that supports it (currently `qwen-omni`) keep a vendor connection open between recordings from the same client. A socket that sends no audio for `WS_IDLE_TIMEOUT_MS` is closed with code `1008`.
-
-The `/asr/eval` WebSocket takes the same audio frames and the same `access_token` and `configuration` parameters, but stores no message: the web app opens one per configuration to replay a recording through each when comparing models.
-
-The model configurations a client can select are on the {doc}`asr-configurations` page. Tokens are explained on the {doc}`authentication` page.
+Tokens are explained on the {doc}`authentication` page, and the model configurations a client can select on the {doc}`asr-configurations` page.

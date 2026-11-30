@@ -1,6 +1,6 @@
 # Choosing models
 
-A server transcribes with **model configurations**: a vendor, a model, and any post-processing applied to its output. The {doc}`catalogue <../vxasr/configurations>` lists every configuration, what credentials it needs, and how they compare.
+A server transcribes with **model configurations**: a vendor, a model, and any post-processing applied to its output. The {doc}`catalogue <../models/configurations>` lists every configuration, what credentials it needs, and how they compare.
 
 Two settings decide which ones a server uses.
 
@@ -29,6 +29,6 @@ The default is always served, whether or not it is in the list.
 `mock/mock` needs no credentials, so without `ASR_CONFIGURATIONS` it is always selectable. It returns a fixed transcript and costs nothing, which makes it useful for checking that a client works.
 
 ```{seealso}
-- {doc}`../vxasr/configurations`
+- {doc}`../models/configurations`
 - {doc}`configuration`
 ```

@@ -10,7 +10,7 @@ It runs on Node.js and is an ES module.
 
 ## Transcribe a file
 
-Pick a {doc}`model configuration <configurations>` by id, resolve it against an environment that holds its credentials, and stream PCM into the session it creates:
+Pick a {doc}`model configuration <../models/configurations>` by id, resolve it against an environment that holds its credentials, and stream PCM into the session it creates:
 
 ```ts
 import { readFileSync } from "node:fs";
@@ -48,7 +48,7 @@ const transcript = await new Promise<string>((resolve, reject) => {
 console.log(transcript);
 ```
 
-`resolve()` never throws. When it fails, `error.code` is `unknown_configuration` for an id the catalogue does not have, or `not_configured` when the environment lacks a credential; `error.missing` then lists the variables to set. The {doc}`configurations page <configurations>` lists every id and what it needs, and `mock/mock` needs nothing, which is handy in tests.
+`resolve()` never throws. When it fails, `error.code` is `unknown_configuration` for an id the catalogue does not have, or `not_configured` when the environment lacks a credential; `error.missing` then lists the variables to set. The {doc}`configurations page <../models/configurations>` lists every id and what it needs, and `mock/mock` needs nothing, which is handy in tests.
 
 ## Sessions
 
@@ -93,7 +93,7 @@ The callbacks:
 The individual providers (`createQwenProvider`, `createOpenAIProvider` and the rest) and the registry and catalogue builders (`createProviderRegistry`, `createConfigurationCatalogue`, `defineProvider`, `defineDecorator`) are exported too, for code that needs a provider the default catalogue does not offer. Their options are described by the TypeScript types the package ships.
 
 ```{seealso}
-- {doc}`configurations`
-- {doc}`vendor-notes`
+- {doc}`../models/configurations`
+- {doc}`../models/vendor-notes`
 - [The source](https://github.com/dtinth/vxbeamer/tree/main/packages/vxasr)
 ```

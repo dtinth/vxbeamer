@@ -22,6 +22,7 @@ This project is primarily for personal use and is not designed to be particularl
 
 - **The server** (`apps/backend`) does the transcribing. It is self-hosted: there is no public instance.
 - **The web app** (`apps/website`) records and shows transcripts. One hosted copy, at [vxbeamer.vercel.app](https://vxbeamer.vercel.app), connects to whichever server it is paired with.
+- **The models** are speech-recognition models from several vendors, tried against each other. A server can offer several, and the web app can compare them on the same recording.
 - **`vxasr`** (`packages/vxasr`) is the library inside the server that talks to the speech-recognition vendors. It is published on npm for use in other projects.
 
 ## Where to start
@@ -34,6 +35,9 @@ This project is primarily for personal use and is not designed to be particularl
 
 {doc}`Building a client <protocol/index>`
 : You want to send audio to a vxbeamer server, or act on its transcripts, from your own code.
+
+{doc}`Models <models/index>`
+: You want to know which speech-recognition models vxbeamer can use, and how they compare.
 
 {doc}`The vxasr library <vxasr/index>`
 : You want vxbeamer's speech-recognition clients in another project, without the server.
@@ -59,6 +63,13 @@ server/index
 :maxdepth: 2
 
 protocol/index
+```
+
+```{toctree}
+:caption: Models
+:maxdepth: 2
+
+models/index
 ```
 
 ```{toctree}

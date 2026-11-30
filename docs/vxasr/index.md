@@ -7,6 +7,4 @@
 :maxdepth: 2
 
 library
-configurations
-vendor-notes
 ```

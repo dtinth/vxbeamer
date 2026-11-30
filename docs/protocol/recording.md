@@ -19,7 +19,7 @@ Query parameters:
 : An id the client makes up for this recording. It is stored on the message as `referenceId`, and it is how the client finds its own message on the event stream. The server does not check it for uniqueness. Reuse the same id to send the same recording again, for example after a failed attempt, so the new transcript can be matched to the client's existing record.
 
 `configuration` (optional)
-: The {doc}`model configuration <../vxasr/configurations>` to transcribe with. Omit it, or leave it empty, to use the server's default. `GET /asr/configurations` lists the ones this server serves.
+: The {doc}`model configuration <../models/configurations>` to transcribe with. Omit it, or leave it empty, to use the server's default. `GET /asr/configurations` lists the ones this server serves.
 
 `client_id` (optional)
 : An id the client makes up once per launch and sends with every recording. A provider that supports it (currently `qwen-omni`) keeps its vendor connection open between recordings from the same client, so the next recording starts faster. It is scoped to the subject, so two accounts never share a connection.

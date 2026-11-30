@@ -65,5 +65,5 @@ The server forgets an eval run as soon as its socket closes. To make one configu
 
 ```{seealso}
 - {doc}`recording`
-- {doc}`../vxasr/configurations`
+- {doc}`../models/configurations`
 ```

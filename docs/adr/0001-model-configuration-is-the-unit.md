@@ -18,7 +18,7 @@ The `mock` provider is never paired with a real post-processing step: there is d
 
 ## Consequences
 
-- The list of configurations is a catalogue in `packages/vxasr/src/builtin.ts`; a new vendor or model is a new entry, and `GET /asr/configurations` lets a client discover the set instead of hardcoding it (see {doc}`../asr-configurations`).
+- The list of configurations is a catalogue in `packages/vxasr/src/builtin.ts`; a new vendor or model is a new entry, and `GET /asr/configurations` lets a client discover the set instead of hardcoding it (see {doc}`../models/configurations`).
 - Ids contain `+` (and sometimes `/`), so clients must URL-encode them.
 - A configuration is selectable once the environment carries every credential it needs, so the set a deployment offers follows from its keys.
 - Models that already produce well-formatted output are declared raw only, since a second pass costs a vote slot and a call for nothing.

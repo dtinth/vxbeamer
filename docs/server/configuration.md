@@ -1,6 +1,6 @@
 # Configuration
 
-The backend is configured with environment variables.
+You configure the server with environment variables. Here they all are.
 
 | Variable                             | Required         | Description                                                                                                                                                                                           |
 | ------------------------------------ | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -13,7 +13,7 @@ The backend is configured with environment variables.
 | `ASR_PROVIDER`                       | No               | Provider for the derived default: `qwen` (default), `qwen-omni`, `qwen-audio`, `byteplus`, `openai`, `xai`, `elevenlabs`, `iapp`, `openrouter`, `meta`, `paxa`, `gemini`, `ai-gateway`, or `mock`     |
 | `ASR_MODEL`                          | No               | Model for the derived default (default: the provider's own default model)                                                                                                                             |
 | `BYTEPLUS_API_KEY`                   | No               | BytePlus key; enables the `byteplus` configurations                                                                                                                                                   |
-| `BYTEPLUS_LANGUAGE`                  | No               | BytePlus language hint, e.g. `th-TH` (default: unset — Mandarin/English only)                                                                                                                         |
+| `BYTEPLUS_LANGUAGE`                  | No               | BytePlus language hint, e.g. `th-TH` (default: unset, so Mandarin/English only)                                                                                                                       |
 | `BYTEPLUS_RESOURCE_ID`               | No               | BytePlus resource id (default: `volc.seedasr.sauc.duration`)                                                                                                                                          |
 | `BYTEPLUS_BASE_URL`                  | No               | BytePlus endpoint base, without the mode path segment                                                                                                                                                 |
 | `OPENAI_API_KEY`                     | No               | OpenAI key; enables the `openai` (`gpt-live-transcribe`) configuration                                                                                                                                |
@@ -39,7 +39,14 @@ The backend is configured with environment variables.
 
 ## Eval storage
 
-Where eval **votes** and **eval-sets** are saved. The backend only signs upload URLs; the browser uploads directly to the bucket, so recordings never pass through the server and no bucket credential ever reaches a browser. Setting `EVAL_STORAGE_BUCKET` turns the feature on; without it, evals still run and winners still apply, they are just not recorded.
+This is where eval **votes** and **eval-sets** are saved.
+
+- The server only signs upload URLs.
+- The browser uploads straight to the bucket.
+  - So recordings never pass through the server.
+  - And no bucket credential ever reaches a browser.
+
+Setting `EVAL_STORAGE_BUCKET` turns the feature on. Without it, evals still run and winners still apply. They just aren't recorded.
 
 | Variable                         | Required    | Description                                                           |
 | -------------------------------- | ----------- | --------------------------------------------------------------------- |
@@ -51,11 +58,31 @@ Where eval **votes** and **eval-sets** are saved. The backend only signs upload 
 | `EVAL_STORAGE_FORCE_PATH_STYLE`  | No          | Set to `true` for endpoints needing path-style addressing, e.g. MinIO |
 | `EVAL_STORAGE_PREFIX`            | No          | Key prefix placed before `votes/` and `eval-sets/`                    |
 
-Objects are keyed by kind, then UTC date, then time and message id:
+Each object's key is made of:
+
+1. its kind
+2. the UTC date
+3. the time and message id
+
+For example:
 
 ```
 votes/2026/07/16/2026-07-16T09-30-00-123Z-<messageId>.json
 eval-sets/2026/07/16/2026-07-16T09-30-00-123Z-<messageId>.json
 ```
 
-A **vote** (`{"type":"vote",…}`) is written on every winner pick and carries the winning configuration id, the full candidate list, per-candidate cost/latency/errors, and the audio's duration — but **no audio and no transcripts**, so it is safe to store unconditionally. An **eval-set** (`{"type":"eval-set",…}`) is written only when the user ticks save-for-eval, and adds the recording as a base64 WAV plus every candidate's transcript. A pick's vote and eval-set share a key suffix, so one finds the other.
+A **vote** (`{"type":"vote",…}`) is written every time someone picks a winner. It carries:
+
+- the winning configuration id
+- the full candidate list
+- each candidate's cost, latency and errors
+- the audio's duration
+
+It has **no audio and no transcripts**. So it's safe to store every time.
+
+An **eval-set** (`{"type":"eval-set",…}`) is written only when the user ticks save-for-eval. On top of what a vote has, it adds:
+
+- the recording, as a base64 WAV
+- every candidate's transcript
+
+A pick's vote and eval-set share a key suffix. So you can find one from the other.

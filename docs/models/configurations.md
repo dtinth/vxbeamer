@@ -1,6 +1,6 @@
 # Model configurations
 
-Every configuration `vxasr` ships, what it needs, and how they compare. A server picks from these; see {doc}`../server/models`. The raw results behind the notes below are in the {doc}`vendor notes <vendor-notes>`.
+Every configuration `vxasr` ships, what it needs, and how they compare. A server picks from these; see {doc}`../server/models`.
 
 A configuration is a provider, a model, and the post-processing chain applied to it. Post-processing is part of a configuration's identity rather than a request flag, so a model raw and the same model with Groq formatting are two separately selectable configurations that can be compared on equal terms:
 

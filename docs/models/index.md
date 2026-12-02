@@ -36,7 +36,7 @@ Models are pinned to a dated version whenever the vendor offers one.
    - Each model becomes a configuration in its catalogue (`packages/vxasr/src/builtin.ts`).
 2. **Tried.** The `vxasr` CLI runs a configuration on a test recording.
    - It sends the audio at real speed, without a server or browser.
-   - Whatever comes back goes into the {doc}`vendor notes <vendor-notes>`, unedited.
+   - Every model is tried on the same recording, so the results can be compared.
 3. **Served.** A server offers every configuration it has credentials for.
    - One of them is the default. See {doc}`../server/models`.
 4. **Compared in use.** In the web app, you can replay a recording through other configurations, and pick the best transcript. See {ref}`usage`.
@@ -49,12 +49,8 @@ Models are pinned to a dated version whenever the vendor offers one.
 {doc}`configurations`
 : Every configuration, the credentials it needs, and how they compare.
 
-{doc}`vendor-notes`
-: Raw results from running each model on the same recording. No rankings.
-
 ```{toctree}
 :hidden:
 
 configurations
-vendor-notes
 ```

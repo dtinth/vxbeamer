@@ -94,6 +94,5 @@ The individual providers (`createQwenProvider`, `createOpenAIProvider` and the r
 
 ```{seealso}
 - {doc}`../models/configurations`
-- {doc}`../models/vendor-notes`
 - [The source](https://github.com/dtinth/vxbeamer/tree/main/packages/vxasr)
 ```

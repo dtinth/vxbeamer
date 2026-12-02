@@ -25,7 +25,7 @@ The documentation is at **<https://docs.dt.in.th/vxbeamer>** (source in [`docs/`
 - [Using vxbeamer](https://docs.dt.in.th/vxbeamer/use/index.html): getting access to a server, pairing the web app, recording
 - [Running a server](https://docs.dt.in.th/vxbeamer/server/index.html): deploying, sign-in and pairing, choosing models, configuration
 - [Building a client](https://docs.dt.in.th/vxbeamer/protocol/index.html): the protocol the server speaks
-- [Models](https://docs.dt.in.th/vxbeamer/models/index.html): the speech-recognition models vxbeamer can use, how they compare, and the vendor notes
+- [Models](https://docs.dt.in.th/vxbeamer/models/index.html): the speech-recognition models vxbeamer can use, and how they compare
 - [The `vxasr` library](https://docs.dt.in.th/vxbeamer/vxasr/index.html): the speech-recognition clients behind the server, for use in other projects
 
 Development notes live next to the code: [backend](apps/backend/README.md), [website](apps/website/README.md), [desktop](apps/desktop/README.md), [Android and Wear OS](apps/watch/README.md), [`vxasr`](packages/vxasr/README.md).

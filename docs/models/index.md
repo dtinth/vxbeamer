@@ -1,17 +1,48 @@
 # Models
 
-Trying speech-recognition models against each other is at the heart of vxbeamer. Vendors keep releasing realtime models, they differ a lot on Thai speech mixed with English terms, and none of them is deterministic, so which model is best is never settled for good. This section covers which models vxbeamer can use and what testing them has shown.
+Trying out speech-recognition models is at the heart of vxbeamer.
+
+- Vendors keep releasing new realtime models.
+- They differ a lot on Thai speech mixed with English words.
+- None of them gives the same result every time.
+
+So there's never a final answer to "which model is best". This section covers the models vxbeamer can use, and what we've learned from testing them.
 
 ## A configuration is what you pick
 
-The unit is a **model configuration**: a vendor, a model, and any post-processing applied to its output, written `provider/model` or `provider/model+post`. A model on its own and the same model with Groq formatting (`+groq`) are two configurations, compared on equal terms. Models are pinned to dated snapshots wherever the vendor offers one, so a configuration's results cannot change while nothing in the repository does. {doc}`../adr/0001-model-configuration-is-the-unit` records why.
+You don't pick a model directly. You pick a **model configuration**. It has three parts:
+
+- a vendor, like `qwen` or `xai`
+- a model from that vendor
+- any post-processing done on the output (optional)
+
+It's written as `provider/model`, or `provider/model+post` when there's post-processing. For example:
+
+- `qwen/qwen3-asr-flash-realtime-2026-02-10` is the model on its own.
+- `qwen/qwen3-asr-flash-realtime-2026-02-10+groq` is the same model, with Groq cleaning up the text.
+  - These two are separate configurations.
+  - You can compare them against each other, like any other two.
+
+Models are pinned to a dated version whenever the vendor offers one.
+
+- That way, a configuration can't start giving different results on its own.
+- It only changes when we change the code.
+
+{doc}`../adr/0001-model-configuration-is-the-unit` explains why it works this way.
 
 ## From a vendor to your phone
 
-1. **Wired in.** Each vendor is a provider in `vxasr`, and each model a configuration declared in its catalogue (`packages/vxasr/src/builtin.ts`).
-2. **Tried.** The `vxasr` CLI runs a configuration against a test recording at realtime pacing, with no server or browser involved. What came back is kept, unedited, in the {doc}`vendor notes <vendor-notes>`.
-3. **Served.** A server offers every configuration it holds credentials for, and picks one as its default; see {doc}`../server/models`.
-4. **Compared in use.** In the web app, a recording can be replayed through other configurations and the best transcript picked; see {ref}`usage`. When the server has a bucket configured, each pick is saved as a vote, and the recording too if the user chooses, to build up evidence across many recordings rather than one.
+1. **Wired in.** Each vendor becomes a provider in `vxasr`.
+   - Each model becomes a configuration in its catalogue (`packages/vxasr/src/builtin.ts`).
+2. **Tried.** The `vxasr` CLI runs a configuration on a test recording.
+   - It sends the audio at real speed, without a server or browser.
+   - Whatever comes back goes into the {doc}`vendor notes <vendor-notes>`, unedited.
+3. **Served.** A server offers every configuration it has credentials for.
+   - One of them is the default. See {doc}`../server/models`.
+4. **Compared in use.** In the web app, you can replay a recording through other configurations, and pick the best transcript. See {ref}`usage`.
+   - If the server has a storage bucket, each pick is saved as a vote.
+   - You can also choose to save the recording with it.
+   - Over many recordings, the votes show which models do better.
 
 ## In this section
 
@@ -19,7 +50,7 @@ The unit is a **model configuration**: a vendor, a model, and any post-processin
 : Every configuration, the credentials it needs, and how they compare.
 
 {doc}`vendor-notes`
-: Raw results from running each model on the same recording, with no rankings.
+: Raw results from running each model on the same recording. No rankings.
 
 ```{toctree}
 :hidden:

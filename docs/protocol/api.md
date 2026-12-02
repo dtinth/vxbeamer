@@ -1,6 +1,9 @@
 # Route reference
 
-Every route the server answers, on port 8787 by default (`PORT`). All of them need an access token except `/healthz`, `/auth/*` and the `/pair` page; see {doc}`session`.
+These are all the routes the server answers.
+
+- The server listens on port 8787 by default. Set `PORT` to change it.
+- Every route needs an access token, except `/healthz`, `/auth/*` and the `/pair` page. See {doc}`session`.
 
 | Method      | Path                   | Description                                                               | Details                  |
 | ----------- | ---------------------- | ------------------------------------------------------------------------- | ------------------------ |

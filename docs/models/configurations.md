@@ -1,8 +1,20 @@
 # Model configurations
 
-Every configuration `vxasr` ships, what it needs, and how they compare. A server picks from these; see {doc}`../server/models`.
+This page lists every configuration `vxasr` ships. For each one, you'll see what it needs and how it compares to the others.
 
-A configuration is a provider, a model, and the post-processing chain applied to it. Post-processing is part of a configuration's identity rather than a request flag, so a model raw and the same model with Groq formatting are two separately selectable configurations that can be compared on equal terms:
+A server picks from these. See {doc}`../server/models`.
+
+A configuration is three things:
+
+- a provider
+- a model
+- the post-processing chain applied to it
+
+Post-processing is part of what a configuration _is_. It's not a flag you set on a request.
+
+- So a model on its own and the same model with Groq formatting are two separate configurations.
+- You can select either one.
+- You can compare them on equal terms.
 
 | Configuration id                                   | Needs                                         |
 | -------------------------------------------------- | --------------------------------------------- |
@@ -33,24 +45,160 @@ A configuration is a provider, a model, and the post-processing chain applied to
 | `ai-gateway/microsoft/mai-transcribe-2-streaming`  | `AI_GATEWAY_API_KEY`                          |
 | `mock/mock`                                        | nothing                                       |
 
-Most Qwen model ids are dated snapshots, not floating ones — the vendor repoints undated ids without notice, which would make a vote name a moving target. The exceptions are `qwen-omni/qwen3.8-omni-flash-realtime` and the two `qwen-audio/*` ids, which the vendor lists with no snapshot id yet. The Qwen Omni models need no `+groq` variant: their output is already well-formatted (Thai words in Thai, product names in Latin), which is what Groq formatting was tidying up for the plain ASR models — running it on top of Omni's output measurably added nothing.
+## Why ids are pinned
 
-BytePlus exposes two modes at two endpoints, and only `bigmodel_nostream` accepts a language — the bi-directional `bigmodel` mode covers Mandarin, English and a few Chinese dialects and nothing else, so on any other language it returns confident nonsense. Only `bigmodel_nostream` is offered as a configuration for that reason; the provider still serves `bigmodel` for deployments in those languages. Set `BYTEPLUS_LANGUAGE` (e.g. `th-TH`) or BytePlus falls back to that same Chinese/English default set. Note that `bigmodel_nostream` returns results only after 15 s of audio or the final packet, so it emits few or no partials — it is accuracy-tuned rather than low-latency.
+Most Qwen model ids are dated snapshots, not floating ones.
 
-OpenRouter is a batch HTTP endpoint fanning out to many backing vendors under one key, not a live socket like every other provider here — the whole clip is sent as one file once recording stops, so it produces no partial transcript. Four models are declared, each tried live on the same fixture `testdata/OBSERVATIONS.md` uses. `microsoft/mai-transcribe-2` is the default: when the three were finally timed against each other rather than compared on transcript alone, it was the fastest and the cheapest, and its transcript matched the best of them. `meta/muse-voice-transcribe-1.0` held the default before that on transcript quality, and turned out to be four times slower than the others; `microsoft/mai-transcribe-1.5` was the original pick from a comparison of 19 models. `google/gemini-3.5-transcribe` is the Gemini model described below, called as a batch request.
+- The vendor repoints undated ids without notice.
+- That would make a vote name a moving target.
 
-The `meta` provider speaks to that same `muse-voice-transcribe-1.0` model directly over Meta's own realtime WebSocket endpoint instead of through OpenRouter's batch wrapper, so it is the only configuration of this model that actually streams partial transcripts. Live-tried against the same fixture (`testdata/OBSERVATIONS.md`): the transcript came back slightly less accurate than the OpenRouter route for this same model on that one clip, and usage is billed in whole seconds rounded up rather than OpenRouter's fractional cost — a genuine tradeoff, not a strict upgrade, which is why both configurations are kept.
+There are three exceptions, because the vendor lists them with no snapshot id yet:
 
-Paxa Labs is a batch endpoint too, but takes JSON with the audio base64-encoded rather than a multipart upload. It is the only model compared in `testdata/OBSERVATIONS.md` that needed no instruction to behave: no filler tags, no spaces inserted between Thai words, no English translated into Thai, and byte-identical output across repeated runs of every clip. It costs roughly four times `mai-transcribe-2` for near-identical speed, so it is offered alongside rather than as a default. `PAXA_CONVENTION=written` renders numbers as digits and uses the Thai repetition mark; the vendor's default spells them as spoken.
+- `qwen-omni/qwen3.8-omni-flash-realtime`
+- the two `qwen-audio/*` ids
 
-`paxa/paxa-stt-lite-realtime-v1-preview` is Paxa's realtime WebSocket. The vendor detects the end of speech, so the final transcript arrives about 55 ms after the recording ends. It costs 1.5 times the batch rate, and the whole connection is charged, including silence.
+## Notes on each vendor
 
-Gemini 3.5 Transcribe is offered two ways. Through OpenRouter it is a batch call: accurate and cheap, but 4–6 s per request whatever the clip length. The `gemini` provider uses the Live model instead, in push-to-talk mode with smart transcription (fillers and false starts removed): partial transcripts about every 0.5 s, and the final 0.3–0.6 s after the audio ends. A Live session can stream for 10 minutes at most. In tests on clips joined from separate recordings, push-to-talk with smart transcription sometimes dropped a later sentence; see `testdata/OBSERVATIONS.md`.
+### Qwen Omni
 
-`ai-gateway/microsoft/mai-transcribe-2-streaming` is the streaming version of MAI-Transcribe-2, offered only through the Vercel AI Gateway, and reached with the AI SDK's `experimental_streamTranscribe`. Partial transcripts come about every 0.3 s, and the final 0.33–0.49 s after the audio ends. On clips with pauses between sentences it kept every sentence. It costs $0.54 per hour of audio.
+The Qwen Omni models don't need a `+groq` variant.
 
-Ids contain `+`, which decodes to a space in a query string, so clients must URL-encode them — `URLSearchParams` does this automatically. Several ids also contain `/` (for example `openrouter/microsoft/mai-transcribe-1.5`), which needs no special handling in a query string value.
+- Their output is already well-formatted.
+  - Thai words come out in Thai.
+  - Product names come out in Latin letters.
+- That's exactly what Groq formatting was tidying up for the plain ASR models.
+- Running Groq on top of Omni's output measurably added nothing.
 
-By default a configuration is selectable once the environment carries every credential it needs — which means `mock/mock`, needing none, is always selectable. Set `ASR_CONFIGURATIONS` to pin the list down explicitly. Requests naming an unknown or disabled configuration are closed with code `1008`, and one named without its credentials with `1011` (a server misconfiguration), before any message is created.
+### BytePlus
 
-A client can ask a running server which of these it serves; see {doc}`../protocol/evaluation`.
+BytePlus has two modes, at two endpoints. Only `bigmodel_nostream` accepts a language.
+
+- The bi-directional `bigmodel` mode covers Mandarin, English and a few Chinese dialects. Nothing else.
+  - On any other language, it returns confident nonsense.
+- That's why only `bigmodel_nostream` is offered as a configuration.
+- The provider still serves `bigmodel`, for deployments in those languages.
+
+Set `BYTEPLUS_LANGUAGE`, for example to `th-TH`.
+
+- If you don't, BytePlus falls back to that same Chinese/English default set.
+
+`bigmodel_nostream` only returns results after 15 s of audio, or after the final packet.
+
+- So it gives few or no partial transcripts.
+- It's tuned for accuracy, not low latency.
+
+### OpenRouter
+
+OpenRouter works differently from every other provider here.
+
+- It's a batch HTTP endpoint, not a live socket.
+- It fans out to many backing vendors, under one key.
+- The whole clip is sent as one file, once recording stops.
+  - So there's no partial transcript.
+
+Four models are declared. Each one was tried live on the same test recording.
+
+- `microsoft/mai-transcribe-2` is the default.
+  - When the three were finally timed against each other, not just compared on transcript, it was the fastest and the cheapest.
+  - Its transcript matched the best of them.
+- `meta/muse-voice-transcribe-1.0` was the default before that, on transcript quality.
+  - Then it turned out to be four times slower than the others.
+- `microsoft/mai-transcribe-1.5` was the original pick, from a comparison of 19 models.
+- `google/gemini-3.5-transcribe` is the Gemini model described below, called as a batch request.
+
+### Meta
+
+The `meta` provider talks to that same `muse-voice-transcribe-1.0` model directly.
+
+- It uses Meta's own realtime WebSocket endpoint, instead of OpenRouter's batch wrapper.
+- So it's the only configuration of this model that actually streams partial transcripts.
+
+It was tried live on the same test recording. Compared with the OpenRouter route for the same model:
+
+- The transcript came back slightly less accurate, on that one clip.
+- Usage is billed in whole seconds, rounded up.
+  - OpenRouter bills a fractional cost instead.
+
+So it's a real tradeoff, not a strict upgrade. That's why both configurations are kept.
+
+### Paxa Labs
+
+Paxa Labs is a batch endpoint too.
+
+- But it takes JSON, with the audio base64-encoded.
+- It doesn't use a multipart upload.
+
+Of all the models compared on the same test recordings, it's the only one that needed no instruction to behave.
+
+- No filler tags.
+- No spaces inserted between Thai words.
+- No English translated into Thai.
+- Byte-identical output across repeated runs of every clip.
+
+It costs roughly four times `mai-transcribe-2`, for near-identical speed. So it's offered alongside, not as a default.
+
+By default, the vendor spells numbers out as spoken. Set `PAXA_CONVENTION=written` to change how it writes things:
+
+- Numbers come out as digits.
+- It uses the Thai repetition mark.
+
+`paxa/paxa-stt-lite-realtime-v1-preview` is Paxa's realtime WebSocket.
+
+- The vendor detects the end of speech.
+  - So the final transcript arrives about 55 ms after the recording ends.
+- It costs 1.5 times the batch rate.
+- You're charged for the whole connection, silence included.
+
+### Gemini
+
+Gemini 3.5 Transcribe is offered two ways.
+
+- **Through OpenRouter**, it's a batch call.
+  - It's accurate and cheap.
+  - But it takes 4–6 s per request, whatever the clip length.
+- **The `gemini` provider** uses the Live model instead.
+  - It runs in push-to-talk mode, with smart transcription. That removes fillers and false starts.
+  - Partial transcripts come about every 0.5 s.
+  - The final one comes 0.3–0.6 s after the audio ends.
+  - A Live session can stream for 10 minutes at most.
+
+One caveat, from tests on clips joined from separate recordings:
+
+- Push-to-talk with smart transcription sometimes dropped a later sentence.
+
+### Vercel AI Gateway
+
+`ai-gateway/microsoft/mai-transcribe-2-streaming` is the streaming version of MAI-Transcribe-2.
+
+- It's only offered through the Vercel AI Gateway.
+- It's reached with the AI SDK's `experimental_streamTranscribe`.
+- Partial transcripts come about every 0.3 s.
+- The final one comes 0.33–0.49 s after the audio ends.
+- On clips with pauses between sentences, it kept every sentence.
+- It costs $0.54 per hour of audio.
+
+## Using ids in a URL
+
+Ids contain `+`. In a query string, `+` decodes to a space.
+
+- So clients must URL-encode ids.
+- `URLSearchParams` does this for you.
+
+Several ids also contain `/`, for example `openrouter/microsoft/mai-transcribe-1.5`.
+
+- That needs no special handling in a query string value.
+
+## Which configurations are selectable
+
+By default, a configuration is selectable once the environment has every credential it needs.
+
+- `mock/mock` needs none, so it's always selectable.
+- Set `ASR_CONFIGURATIONS` to pin the list down yourself.
+
+Some requests get closed before any message is created:
+
+- If a request names an unknown or disabled configuration, it's closed with code `1008`.
+- If it names one whose credentials are missing, it's closed with `1011`.
+  - That's a server misconfiguration.
+
+A client can ask a running server which of these it serves. See {doc}`../protocol/evaluation`.

@@ -1,16 +1,20 @@
 # Using vxasr from code
 
-`vxasr` is published on npm, so another project can use the same speech-recognition clients the vxbeamer backend does, without running the backend:
+`vxasr` is published on npm. So another project can use the same speech-recognition clients the vxbeamer backend uses. You don't need to run the backend.
 
 ```bash
 npm install vxasr
 ```
 
-It runs on Node.js and is an ES module.
+It runs on Node.js, and it's an ES module.
 
 ## Transcribe a file
 
-Pick a {doc}`model configuration <../models/configurations>` by id, resolve it against an environment that holds its credentials, and stream PCM into the session it creates:
+Here's the flow:
+
+1. Pick a {doc}`model configuration <../models/configurations>` by id.
+2. Resolve it against an environment that holds its credentials.
+3. Stream PCM into the session it creates.
 
 ```ts
 import { readFileSync } from "node:fs";
@@ -48,20 +52,46 @@ const transcript = await new Promise<string>((resolve, reject) => {
 console.log(transcript);
 ```
 
-`resolve()` never throws. When it fails, `error.code` is `unknown_configuration` for an id the catalogue does not have, or `not_configured` when the environment lacks a credential; `error.missing` then lists the variables to set. The {doc}`configurations page <../models/configurations>` lists every id and what it needs, and `mock/mock` needs nothing, which is handy in tests.
+`resolve()` never throws. When it fails, `error.code` tells you why:
+
+- `unknown_configuration`: the catalogue doesn't have that id.
+- `not_configured`: the environment lacks a credential.
+  - `error.missing` then lists the variables to set.
+
+The {doc}`configurations page <../models/configurations>` lists every id and what it needs.
+
+- `mock/mock` needs nothing. That's handy in tests.
 
 ## Sessions
 
-A provider's `createSession(options)` returns a session with three methods:
+A provider's `createSession(options)` returns a session. It has three methods:
 
 `sendAudio(chunk)`
-: Feed a `Buffer` of PCM: 16 kHz, 16-bit signed little-endian, mono. Send it at roughly the pace it was recorded. These are realtime vendors, and audio sent faster than realtime is not a free speed-up: some return a different transcript and some hang. Billing is per second of audio, so pacing costs nothing. A configuration whose `supportsFastDump` is `true` (see `catalogue.list()`) is known to accept faster input.
+: Feed it a `Buffer` of PCM: 16 kHz, 16-bit signed little-endian, mono.
+Send it at roughly the pace it was recorded. See below.
 
 `finish()`
-: No more audio is coming. The vendor finalises, and `onEnd` (or `onError`) follows.
+: No more audio is coming. The vendor finalises.
+Then `onEnd` (or `onError`) follows.
 
 `close()`
-: Hang up at once, without waiting for a transcript. Use it to abandon a session. Vendors cap how many connections an account can hold, so an abandoned session should be closed rather than left open. No callbacks fire after it.
+: Hang up at once, without waiting for a transcript. Use it to abandon a session.
+No callbacks fire after it.
+
+Why pace the audio?
+
+- These are realtime vendors.
+- Sending audio faster than realtime isn't a free speed-up.
+  - Some vendors return a different transcript.
+  - Some hang.
+- Billing is per second of audio. So pacing costs nothing.
+- A configuration whose `supportsFastDump` is `true` is known to accept faster input.
+  - You can see this in `catalogue.list()`.
+
+Why close an abandoned session?
+
+- Vendors cap how many connections an account can hold.
+- So close it, rather than leave it open.
 
 The callbacks:
 
@@ -72,25 +102,37 @@ The callbacks:
 : Finished text. Keep the latest one.
 
 `onUsage(records)`
-: What was billed, as `{ sku, unitPrice, quantity }` records. A configuration with post-processing reports its vendor's usage and its post-processor's separately, so add them up.
+: What was billed, as `{ sku, unitPrice, quantity }` records.
+A configuration with post-processing reports its vendor's usage and its post-processor's separately. So add them up.
 
 `onEnd()`, `onError(error)`
 : The session finished, or failed.
 
-`createSession` also takes an optional `clientId`. A provider that can keep its vendor connection open between sessions (currently `qwen-omni`) reuses it for the next session with the same `clientId`. Make the id unique to the caller.
+`createSession` also takes an optional `clientId`.
+
+- Some providers can keep their vendor connection open between sessions. Currently, that's `qwen-omni`.
+- Such a provider reuses the connection for the next session with the same `clientId`.
+- Make the id unique to the caller.
 
 ## Other exports
 
 `createDefaultConfigurationCatalogue().list()`
-: Every configuration with its `id`, `label`, `providerId`, `model`, `postProcessing` and `supportsFastDump`, plus `isConfigured(env)` and `missingConfig(env)` to check credentials without connecting.
+: Every configuration, with its `id`, `label`, `providerId`, `model`, `postProcessing` and `supportsFastDump`.
+Each also has `isConfigured(env)` and `missingConfig(env)`. They check credentials without connecting.
 
 `readPcm(buffer)`, `writeWav(pcm)`
-: Read a WAV or raw PCM file (`{ pcm, seconds, source }`), and wrap PCM in a WAV header. Also available as `vxasr/audio`, which has no vendor dependencies, for code that only handles audio, such as a browser.
+: `readPcm` reads a WAV or raw PCM file, as `{ pcm, seconds, source }`. `writeWav` wraps PCM in a WAV header.
+Both are also available as `vxasr/audio`. It has no vendor dependencies. That suits code that only handles audio, such as a browser.
 
 `SAMPLE_RATE`, `BITS_PER_SAMPLE`, `CHANNELS`, `BYTES_PER_SECOND`
 : The audio format, as constants.
 
-The individual providers (`createQwenProvider`, `createOpenAIProvider` and the rest) and the registry and catalogue builders (`createProviderRegistry`, `createConfigurationCatalogue`, `defineProvider`, `defineDecorator`) are exported too, for code that needs a provider the default catalogue does not offer. Their options are described by the TypeScript types the package ships.
+More is exported too, for code that needs a provider the default catalogue doesn't offer:
+
+- the individual providers: `createQwenProvider`, `createOpenAIProvider` and the rest
+- the registry and catalogue builders: `createProviderRegistry`, `createConfigurationCatalogue`, `defineProvider`, `defineDecorator`
+
+Their options are described by the TypeScript types the package ships.
 
 ```{seealso}
 - {doc}`../models/configurations`

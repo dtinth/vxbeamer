@@ -1,6 +1,9 @@
 # Messages
 
-A {index}`message` is one recording's transcript, as the server holds it. Every recording socket creates one. The event stream, `GET /messages` and the webhook all carry the same object.
+A {index}`message` is one recording's transcript, as the server holds it.
+
+- Every recording socket creates one.
+- The event stream, `GET /messages` and the webhook all carry the same object.
 
 ## The message object
 
@@ -18,49 +21,71 @@ A {index}`message` is one recording's transcript, as the server holds it. Every 
 ```
 
 `id`
-: Assigned by the server when the recording socket opens. Use it for `DELETE`, swipe and winner requests.
+: The server assigns it when the recording socket opens. Use it for `DELETE`, swipe and winner requests.
 
 `referenceId`
 : The `reference_id` the recording client chose, if it sent one. See {doc}`recording`.
 
 `status`
-: `recording` while the socket is open and the vendor is working, then `done` or `error`. Picking an eval winner can turn `error` into `done`.
+: It's `recording` while the socket is open and the vendor is working.
+Then it becomes `done` or `error`.
+Picking an eval winner can turn `error` into `done`.
 
 `partial`
-: The transcript so far, while the vendor is still working on it. Each update replaces it, and it is removed once `final` arrives.
+: The transcript so far, while the vendor is still working on it.
+Each update replaces it.
+It's removed once `final` arrives.
 
 `final`
-: The finished transcript. Present once the vendor has finalised some text; on a message that is still `recording` it can be updated again.
+: The finished transcript. It's present once the vendor has finalised some text.
+While the message is still `recording`, it can be updated again.
 
 `error`
-: Why the message is `error`. Only present then.
+: Why the message is `error`. It's only present then.
 
 `createdAt`, `updatedAt`
-: Milliseconds since the Unix epoch. `updatedAt` changes on every update, and the {ref}`24-hour retention <protocol-retention>` counts from it.
+: Milliseconds since the Unix epoch.
+`updatedAt` changes on every update.
+The {ref}`24-hour retention <protocol-retention>` counts from `updatedAt`.
 
 `configurationId`
-: The model configuration that produced the current `final`: the recording's own, or the eval winner's after one is picked.
+: The model configuration that produced the current `final`.
+That's the recording's own configuration, or the eval winner's once one is picked.
 
 `usage`
-: What the vendor reported it billed for, as a list of `{ sku, unitPrice, quantity }`. Absent when the vendor reports nothing.
+: What the vendor reported it billed for. It's a list of `{ sku, unitPrice, quantity }`.
+It's absent when the vendor reports nothing.
 
-Transcripts are tidied before any client sees them, partials and finals alike: trailing whitespace is removed, and common Thai Unicode encoding mistakes are fixed. Text in other languages is left alone.
+Transcripts are tidied before any client sees them. This goes for partials and finals alike.
+
+- Trailing whitespace is removed.
+- Common Thai Unicode encoding mistakes are fixed.
+- Text in other languages is left alone.
 
 ## Reading messages
 
 `GET /messages`
-: `{ "messages": [ … ] }`: every message the server holds for the subject, oldest first. The same list a `snapshot` carries.
+: Returns `{ "messages": [ … ] }`. That's every message the server holds for the subject, oldest first.
+It's the same list a `snapshot` carries.
 
 `GET /messages/:id`
-: The message object, or `404`.
+: Returns the message object, or `404`.
 
 ## Deleting a message
 
-`DELETE /messages/:id` removes the message and sends a `deleted` event to every connected client. It answers `{ "ok": true }`, or `404` if there is no such message (including one that has already expired).
+`DELETE /messages/:id` removes the message. It also sends a `deleted` event to every connected client.
+
+- It answers `{ "ok": true }`.
+- Or `404` if there's no such message. That includes one that has already expired.
 
 ## Swiping a message
 
-`POST /messages/:id/swipe` sends a `swiped` event carrying the message to every connected client. It changes nothing. It is how the web app's swipe-right reaches integrations, such as a script on another machine that copies the transcript. Answers `{ "ok": true }` or `404`.
+`POST /messages/:id/swipe` sends a `swiped` event to every connected client. The event carries the message.
+
+- It changes nothing.
+- It's how the web app's swipe-right reaches integrations.
+  - For example, a script on another machine that copies the transcript.
+- It answers `{ "ok": true }` or `404`.
 
 ## Replacing the answer with an eval winner
 
@@ -71,18 +96,41 @@ POST /messages/:id/winner
 { "configurationId": "xai/grok-voice-transcribe-2.0", "transcript": "Good morning, everyone." }
 ```
 
-The server sets `final` to the transcript (tidied as above), sets `configurationId`, marks the message `done`, sends an `updated` event and calls the {doc}`webhook <webhook>` again.
+The server then:
+
+1. sets `final` to the transcript (tidied as above)
+2. sets `configurationId`
+3. marks the message `done`
+4. sends an `updated` event
+5. calls the {doc}`webhook <webhook>` again
 
 It answers:
 
 - `200` with `{ "ok": true, "upload": … }`
-- `400` when the body is not valid, the transcript is over 100,000 characters, or the server does not serve `configurationId`
-- `404` when there is no such message
-- `409` when the message is still `recording`, because the live session would overwrite the winner moments later
+- `400` when:
+  - the body isn't valid,
+  - the transcript is over 100,000 characters, or
+  - the server doesn't serve `configurationId`
+- `404` when there's no such message
+- `409` when the message is still `recording`
+  - The live session would overwrite the winner moments later.
 
-The server cannot check the transcript itself, since it never saw the eval run and holds no audio. The write only ever touches the caller's own messages.
+The server can't check the transcript itself.
 
-`upload` is `null` unless eval storage is configured, and also if signing the URLs fails: the winner is applied first, so storage trouble never fails the pick. When it is configured, it holds presigned URLs where the client can store this pick for later analysis:
+- It never saw the eval run.
+- It holds no audio.
+
+The write only ever touches the caller's own messages.
+
+### The `upload` field
+
+`upload` is `null` in two cases:
+
+- eval storage isn't configured, or
+- signing the URLs failed.
+  - The winner is applied first. So storage trouble never fails the pick.
+
+When storage is configured, `upload` holds presigned URLs. The client can store this pick there for later analysis:
 
 ```json
 {
@@ -92,7 +140,16 @@ The server cannot check the transcript itself, since it never saw the eval run a
 }
 ```
 
-Each URL accepts one `PUT` of `application/json`, starting within `expiresInSeconds`. The web app always uploads the `vote`, which records which configuration won and holds no transcript or audio. It uploads the `evalSet`, which adds the recording as a WAV file and every candidate's transcript, only when the user ticks the box to save it. Either way the client uploads straight to the bucket, so the audio never passes through the server.
+Each URL accepts one `PUT` of `application/json`. It has to start within `expiresInSeconds`.
+
+- The web app always uploads the `vote`.
+  - It records which configuration won.
+  - It holds no transcript or audio.
+- It uploads the `evalSet` only when the user ticks the box to save it.
+  - This adds the recording as a WAV file.
+  - It also adds every candidate's transcript.
+
+Either way, the client uploads straight to the bucket. The audio never passes through the server.
 
 ```{seealso}
 - {doc}`events`

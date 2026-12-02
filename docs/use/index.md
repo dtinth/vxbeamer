@@ -2,7 +2,10 @@
 
 # Using vxbeamer
 
-vxbeamer is used through its web app, at [vxbeamer.vercel.app](https://vxbeamer.vercel.app). It works in any modern browser and can be added to a phone's home screen.
+You use vxbeamer through its web app, at [vxbeamer.vercel.app](https://vxbeamer.vercel.app).
+
+- It works in any modern browser.
+- You can add it to your phone's home screen.
 
 ```{image} ../images/web-app.png
 :alt: The vxbeamer web app
@@ -10,34 +13,60 @@ vxbeamer is used through its web app, at [vxbeamer.vercel.app](https://vxbeamer.
 
 ## Getting access
 
-The web app does not transcribe anything by itself: it connects to a vxbeamer server, which does. There is no public server. Either get access to a server someone runs for you, or {doc}`run your own <../server/index>`.
+The web app doesn't transcribe anything by itself. It connects to a vxbeamer server, and the server does the work.
+
+There's no public server. So you can either:
+
+- get access to a server someone runs for you, or
+- {doc}`run your own <../server/index>`.
 
 To connect, you need a pairing link from that server:
 
-1. Open `https://<the-server>/pair` and sign in. (If someone else runs the server, they can tell you the address and how to sign in.)
-2. The page shows a pairing link and a QR code, valid for two minutes.
-3. In the web app, open **Settings** (⚙️). Paste the link into **Pair with a link**, or tap **Scan a QR code** and point the camera at the code.
-4. Confirm the server's address. Your recordings and transcripts will go to that server, so only continue if you know it.
+1. Open `https://<the-server>/pair` and sign in.
+   - If someone else runs the server, they can tell you the address and how to sign in.
+2. The page shows a pairing link and a QR code. They're valid for two minutes.
+3. In the web app, open **Settings** (⚙️). Then either:
+   - paste the link into **Pair with a link**, or
+   - tap **Scan a QR code** and point the camera at the code.
+4. Confirm the server's address.
+   - Your recordings and transcripts will go to that server.
+   - So only continue if you know it.
 
-To pair another device, get a new link; each one works once.
+Want to pair another device? Get a new link. Each link works once.
 
 ## Recording
 
-- Tap the record button to start, and tap it again to stop. The transcript appears as you speak.
+- Tap the record button to start. Tap it again to stop.
+  - The transcript appears as you speak.
 - Tap a transcript to copy it.
 - Swipe a transcript left to delete it.
-- Swipe it right to beam it to your integrations (for example, a script on your computer that pastes it).
+- Swipe it right to beam it to your integrations.
+  - For example, a script on your computer that pastes it.
 
-On a computer, keyboard shortcuts work too, except while typing in a text field: `r` starts and stops recording, `c` copies the latest finished transcript, and holding Space records until you let go, then copies the transcript once it is finished.
+On a computer, you can use keyboard shortcuts too. They don't work while you're typing in a text field.
+
+- `r` starts and stops recording.
+- `c` copies the latest finished transcript.
+- Hold Space to record. Let go to stop.
+  - Once the transcript is finished, it's copied.
 
 ## Your recordings stay on the device
 
-The web app saves each recording, and its transcript, on the device. The server forgets transcripts after a day, but the web app keeps them, along with their audio, until the newest recordings fill 10 MB; then the oldest go first.
+The web app saves each recording and its transcript on your device.
 
-A recording made while the server could not be reached shows as **Not transcribed yet**. Tap the retry button on it to send the saved audio again.
+- The server forgets transcripts after a day.
+- The web app keeps them, with their audio, until the newest recordings fill 10 MB.
+  - After that, the oldest ones go first.
 
-Deleting a transcript deletes its audio from the device, and the transcript on the server.
+Sometimes the server can't be reached while you record. That recording shows as **Not transcribed yet**. Tap the retry button on it to send the saved audio again.
+
+Deleting a transcript deletes two things:
+
+- its audio on your device
+- the transcript on the server
 
 ## Comparing models
 
-If the server offers more than one model, you can replay a recording through several of them and compare the results. When one transcribed it better, pick it, and its transcript replaces the original.
+Does the server offer more than one model? Then you can replay a recording through several of them and compare the results.
+
+If one did a better job, pick it. Its transcript replaces the original.

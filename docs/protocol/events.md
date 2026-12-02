@@ -1,6 +1,8 @@
 # Event stream
 
-The {index}`event stream <single: /sse>` at `/sse` is how a client learns what is in the subject's message log and how it changes. It is a [Server-Sent Events](https://html.spec.whatwg.org/multipage/server-sent-events.html) stream, so a browser can read it with `EventSource`.
+The {index}`event stream <single: /sse>` lives at `/sse`. It tells a client what's in the subject's message log, and how it changes.
+
+It's a [Server-Sent Events](https://html.spec.whatwg.org/multipage/server-sent-events.html) stream. So a browser can read it with `EventSource`.
 
 ## Connecting
 
@@ -8,15 +10,23 @@ The {index}`event stream <single: /sse>` at `/sse` is how a client learns what i
 GET /sse?access_token=<token>
 ```
 
-`EventSource` cannot set headers, so the token goes in the query string. An `Authorization: Bearer` header also works for clients that can send one.
+- `EventSource` can't set headers. That's why the token goes in the query string.
+- If your client can send headers, an `Authorization: Bearer` header works too.
 
-Every event is a single `data:` line holding one JSON object with a `type` field. Events carry no `event:` name and no `id:`. The server also writes a `: keepalive` comment every 15 seconds so proxies do not close an idle stream; an SSE client ignores it.
+What comes down the stream:
+
+- Every event is a single `data:` line.
+  - It holds one JSON object with a `type` field.
+  - There's no `event:` name and no `id:`.
+- Every 15 seconds, the server also writes a `: keepalive` comment.
+  - This stops proxies from closing an idle stream.
+  - An SSE client just ignores it.
 
 ## Events
 
 ### `snapshot`
 
-The first event on every connection: every message the server currently holds for the subject, oldest first.
+This is the first event on every connection. It holds every message the server has for the subject right now, oldest first.
 
 ```json
 {
@@ -29,7 +39,7 @@ The first event on every connection: every message the server currently holds fo
 
 ### `created`
 
-A recording socket opened and its message was created, with `status: "recording"`.
+A recording socket opened, and its message was created. The message has `status: "recording"`.
 
 ```json
 {
@@ -42,7 +52,13 @@ A recording socket opened and its message was created, with `status: "recording"
 
 ### `updated`
 
-A message changed: a new partial or final transcript, a status change, or an eval winner replacing the answer. The event carries the **whole message** as it now stands, so replace the client's copy rather than merging fields into it.
+A message changed. For example:
+
+- a new partial or final transcript
+- a status change
+- an eval winner replacing the answer
+
+The event carries the **whole message** as it is now. So replace the client's copy. Don't merge fields into it.
 
 ```json
 {
@@ -55,7 +71,7 @@ A message changed: a new partial or final transcript, a status change, or an eva
 
 ### `deleted`
 
-A message was deleted with `DELETE /messages/:id`, from this device or another.
+A message was deleted with `DELETE /messages/:id`. It could be from this device or another one.
 
 ```json
 { "type": "deleted", "messageId": "…" }
@@ -63,7 +79,10 @@ A message was deleted with `DELETE /messages/:id`, from this device or another.
 
 ### `swiped`
 
-Someone swiped a message to send it to integrations; see {doc}`messages`. The message itself does not change. `eventId` is new for every swipe, so a listener can tell two swipes of the same message apart.
+Someone swiped a message to send it to integrations. See {doc}`messages`.
+
+- The message itself doesn't change.
+- `eventId` is new for every swipe. So a listener can tell two swipes of the same message apart.
 
 ```json
 {
@@ -77,19 +96,27 @@ Someone swiped a message to send it to integrations; see {doc}`messages`. The me
 
 ## Keeping a client in sync
 
-Treat each `snapshot` as the whole truth, replacing whatever the client held, then apply `created`, `updated` and `deleted` in order.
+1. Treat each `snapshot` as the whole truth. It replaces whatever the client had.
+2. Then apply `created`, `updated` and `deleted` in order.
 
-There is no resume. If the stream drops, reconnect: the new connection starts with a fresh `snapshot`, and any events in between are covered by it. A message that was in an earlier snapshot and is missing from the new one was either deleted or has expired (see {ref}`protocol-retention`); the stream does not say which.
+There's no resume. If the stream drops, just reconnect.
+
+- The new connection starts with a fresh `snapshot`.
+- That snapshot covers any events you missed in between.
+- A message might be in an earlier snapshot but missing from the new one. That means it was either deleted or has expired (see {ref}`protocol-retention`).
+  - The stream doesn't say which.
 
 ## Filtering
 
-Add `?events=` with a comma-separated list of event types to receive only those:
+Want only some event types? Add `?events=` with a comma-separated list:
 
 ```
 GET /sse?access_token=<token>&events=swiped
 ```
 
-A filtered stream skips the `snapshot`. This suits a script that only acts on swipes, for example one that copies a swiped transcript to the clipboard of the machine it runs on.
+- A filtered stream skips the `snapshot`.
+- This suits a script that only acts on swipes.
+  - For example, one that copies a swiped transcript to the clipboard of the machine it runs on.
 
 ```{seealso}
 - {doc}`messages`, for the message object

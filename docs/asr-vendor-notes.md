@@ -1,3 +1,0 @@
-```{include} ../testdata/OBSERVATIONS.md
-
-```

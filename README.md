@@ -22,12 +22,13 @@ This project is primarily for personal use and is not designed to be particularl
 
 The documentation is at **<https://docs.dt.in.th/vxbeamer>** (source in [`docs/`](docs/)):
 
-- [Getting started](https://docs.dt.in.th/vxbeamer/getting-started.html): usage and deploying the backend
-- [Authentication](https://docs.dt.in.th/vxbeamer/authentication.html): OIDC, pairing a client, API keys
-- [Configuration](https://docs.dt.in.th/vxbeamer/configuration.html): environment variables
-- [API](https://docs.dt.in.th/vxbeamer/api.html) and [model configurations](https://docs.dt.in.th/vxbeamer/asr-configurations.html)
-- [`vxasr`](https://docs.dt.in.th/vxbeamer/vxasr.html) and the [ASR vendor notes](https://docs.dt.in.th/vxbeamer/asr-vendor-notes.html)
-- The apps: [backend](https://docs.dt.in.th/vxbeamer/apps/backend.html), [website](https://docs.dt.in.th/vxbeamer/apps/website.html), [desktop](https://docs.dt.in.th/vxbeamer/apps/desktop.html), [Android and Wear OS](https://docs.dt.in.th/vxbeamer/apps/watch.html)
+- [Using vxbeamer](https://docs.dt.in.th/vxbeamer/use/index.html): getting access to a server, pairing the web app, recording
+- [Running a server](https://docs.dt.in.th/vxbeamer/server/index.html): deploying, sign-in and pairing, choosing models, configuration
+- [Building a client](https://docs.dt.in.th/vxbeamer/protocol/index.html): the protocol the server speaks
+- [Models](https://docs.dt.in.th/vxbeamer/models/index.html): the speech-recognition models vxbeamer can use, and how they compare
+- [The `vxasr` library](https://docs.dt.in.th/vxbeamer/vxasr/index.html): the speech-recognition clients behind the server, for use in other projects
+
+Development notes live next to the code: [backend](apps/backend/README.md), [website](apps/website/README.md), [desktop](apps/desktop/README.md), [Android and Wear OS](apps/watch/README.md), [`vxasr`](packages/vxasr/README.md).
 
 To preview them locally, run `thdocs dev` (see [thdocs](https://github.com/dtinth/thdocs)).
 

@@ -42,6 +42,7 @@ Post-processing is part of what a configuration _is_. It's not a flag you set on
 | `paxa/paxa-stt-lite-realtime-v1-preview`           | `PAXA_API_KEY`                                |
 | `meta/muse-voice-transcribe-1.0`                   | `META_API_KEY`                                |
 | `gemini/gemini-3.5-transcribe-live`                | `GEMINI_API_KEY`                              |
+| `gemini/gemini-transcribe-live-1`                  | `GEMINI_API_KEY`                              |
 | `ai-gateway/microsoft/mai-transcribe-2-streaming`  | `AI_GATEWAY_API_KEY`                          |
 | `mock/mock`                                        | nothing                                       |
 
@@ -165,6 +166,12 @@ Gemini 3.5 Transcribe is offered two ways.
 One caveat, from tests on clips joined from separate recordings:
 
 - Push-to-talk with smart transcription sometimes dropped a later sentence.
+
+`gemini/gemini-transcribe-live-1` is the newer Live model, released in December 2026.
+
+- Google calls it a drop-in upgrade, on the same Live API. So it runs the same way as 3.5.
+- It costs about $0.38 per hour of audio, against $0.54 for 3.5.
+- It hasn't been tried live yet. Both are offered, so they can be compared.
 
 ### Vercel AI Gateway
 

@@ -7,6 +7,7 @@ import {
   createDefaultProviderRegistry,
   createGeminiLiveProvider,
   GEMINI_LIVE_DEFAULT_MODEL,
+  GEMINI_TRANSCRIBE_LIVE_1,
 } from "../src/index.ts";
 import { run, trackVendors } from "./streamingSessionHarness.ts";
 
@@ -164,6 +165,29 @@ test("usage is the audio sent, at $0.009 a minute", async () => {
   expect((record?.unitPrice ?? 0) * 60).toBeCloseTo(0.009, 6);
 });
 
+test("Gemini Transcribe Live 1 is the same protocol under its own model id, at $0.0064 a minute", async () => {
+  const vendor = await withVendor(() => startFakeVendor((ws) => send(ws, activityEnd)));
+  const live1 = createGeminiLiveProvider({
+    apiKey: "test key",
+    baseUrl: vendor.baseUrl,
+    model: GEMINI_TRANSCRIBE_LIVE_1,
+  });
+
+  const outcome = await run(live1, Buffer.alloc(32000 * 2)); // 2 s
+
+  expect(vendor.setup()?.model).toBe("models/gemini-transcribe-live-1");
+  const [record] = outcome.usage;
+  expect(record?.sku).toBe("gemini:gemini-transcribe-live-1:seconds");
+  expect(record?.quantity).toBe(2);
+  expect((record?.unitPrice ?? 0) * 60).toBeCloseTo(0.0064, 6);
+});
+
+test("a model with no known price is refused rather than charged at $0", () => {
+  expect(() => createGeminiLiveProvider({ apiKey: "k", model: "gemini-unknown" })).toThrow(
+    /No pricing for Gemini Live model "gemini-unknown"/,
+  );
+});
+
 test("the server closing before ACTIVITY_END fails the session", async () => {
   const vendor = await withVendor(() =>
     startFakeVendor((ws) => {
@@ -194,5 +218,6 @@ test("the gemini provider needs GEMINI_API_KEY, and both Gemini configurations a
     .list()
     .map((c) => c.id);
   expect(ids).toContain(`gemini/${GEMINI_LIVE_DEFAULT_MODEL}`);
+  expect(ids).toContain(`gemini/${GEMINI_TRANSCRIBE_LIVE_1}`);
   expect(ids).toContain("openrouter/google/gemini-3.5-transcribe");
 });

@@ -224,6 +224,7 @@ test("the default catalogue offers each real model, enhanced only where that hel
     "paxa/paxa-stt-lite-realtime-v1-preview",
     "meta/muse-voice-transcribe-1.0",
     "gemini/gemini-3.5-transcribe-live",
+    "gemini/gemini-transcribe-live-1",
     "ai-gateway/microsoft/mai-transcribe-2-streaming",
     "mock/mock",
   ]);
@@ -260,7 +261,8 @@ test("no configuration names a floating model id", () => {
     // pin to.
     if (configuration.providerId === "paxa") continue;
     // Google publishes `gemini-3.5-transcribe-live` with no dated or versioned
-    // sibling to pin to (dtinth/vxbeamer#86).
+    // sibling to pin to (dtinth/vxbeamer#86). `gemini-transcribe-live-1` is
+    // listed as the "Stable" id itself, versioned by its `-1`.
     if (configuration.providerId === "gemini") continue;
     // The gateway's own model id, with no dated snapshot published.
     if (configuration.providerId === "ai-gateway") continue;

@@ -45,6 +45,13 @@ const DEFAULT_BASE_URL =
 
 export const GEMINI_LIVE_DEFAULT_MODEL = "gemini-3.5-transcribe-live";
 
+/**
+ * Gemini Transcribe Live 1, released 2026-12-10. Google calls it "a drop-in
+ * upgrade from gemini-3.5-transcribe-live using the same Live API schema", so
+ * only the model id differs. Not yet tried live.
+ */
+export const GEMINI_TRANSCRIBE_LIVE_1 = "gemini-transcribe-live-1";
+
 const CHUNK_SIZE = 3200; // 100 ms at 16 kHz 16-bit mono, as the docs recommend
 
 /**
@@ -55,14 +62,29 @@ const CHUNK_SIZE = 3200; // 100 ms at 16 kHz 16-bit mono, as the docs recommend
 const END_TIMEOUT_MS = 15_000;
 
 /**
- * $0.005 per minute of audio in, and $0.004 per minute for the text out
- * (Google's pricing page, standard tier). The Live API reports no usage on
- * this path, so both are charged by the audio sent.
+ * USD per second of audio, from Google's per-minute estimates for audio in
+ * plus text out (pricing page, standard tier). The Live API reports no usage
+ * on this path, so both are charged by the audio sent.
+ *
+ * - `gemini-3.5-transcribe-live`: $0.005 + $0.004 a minute.
+ * - `gemini-transcribe-live-1`: $0.0038 + $0.0026 a minute ($2.50 and $15 per
+ *   1M tokens, read on 2026-12-14).
  */
-const GEMINI_LIVE_USD_PER_SECOND = (0.005 + 0.004) / 60;
+export const GEMINI_LIVE_PRICING: Readonly<Record<string, number>> = {
+  [GEMINI_LIVE_DEFAULT_MODEL]: (0.005 + 0.004) / 60,
+  [GEMINI_TRANSCRIBE_LIVE_1]: (0.0038 + 0.0026) / 60,
+};
 
 export function createGeminiLiveProvider(config: GeminiLiveProviderConfig): ASRProvider {
   const model = config.model ?? GEMINI_LIVE_DEFAULT_MODEL;
+  const usdPerSecond = GEMINI_LIVE_PRICING[model];
+  if (usdPerSecond === undefined) {
+    // The registry allowlists models before we are reached, so a model with no
+    // price is a programming error. Charging $0 silently would be worse.
+    throw new Error(
+      `No pricing for Gemini Live model "${model}" (known: ${Object.keys(GEMINI_LIVE_PRICING).join(", ")})`,
+    );
+  }
   const endTimeoutMs = config.endTimeoutMs ?? END_TIMEOUT_MS;
 
   return {
@@ -98,7 +120,7 @@ export function createGeminiLiveProvider(config: GeminiLiveProviderConfig): ASRP
           callbacks.onUsage?.([
             {
               sku: `gemini:${model}:seconds`,
-              unitPrice: GEMINI_LIVE_USD_PER_SECOND,
+              unitPrice: usdPerSecond,
               quantity: seconds,
             },
           ]);

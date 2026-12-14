@@ -29,6 +29,7 @@ import { createPaxaRealtimeProvider, PAXA_REALTIME_DEFAULT_MODEL } from "./paxa-
 import {
   createGeminiLiveProvider,
   GEMINI_LIVE_DEFAULT_MODEL,
+  GEMINI_TRANSCRIBE_LIVE_1,
   type GeminiLiveProviderConfig,
 } from "./gemini-live.ts";
 import {
@@ -393,8 +394,9 @@ export const geminiProviderDefinition: ProviderDefinition =
   defineProvider<GeminiLiveProviderConfig>({
     id: "gemini",
     label: "Google Gemini (Live transcription)",
-    // The vendor publishes no dated snapshot of this model to pin to.
-    models: [GEMINI_LIVE_DEFAULT_MODEL],
+    // The vendor publishes no dated snapshots to pin to. Live 1 is versioned
+    // by its own name, and Google calls it a drop-in for 3.5.
+    models: [GEMINI_LIVE_DEFAULT_MODEL, GEMINI_TRANSCRIBE_LIVE_1],
     // Tried live in push-to-talk mode: a whole 9.2 s clip sent at once gave
     // the same final in 3.3 s (dtinth/vxbeamer#86). (With the vendor's own
     // voice detection, the same dump never produced a final.)

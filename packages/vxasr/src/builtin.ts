@@ -229,6 +229,15 @@ export const builtinConfigurations: readonly ConfigurationSpec[] = [
   // final 0.3–0.6 s after the audio ends. The same model is also offered
   // through OpenRouter, above.
   { provider: "gemini", label: "Gemini 3.5 Transcribe Live (raw)" },
+  // Its successor, released 2026-12-10: Google calls it a drop-in upgrade on
+  // the same Live API, at about 30% less ($0.38/hour against $0.54). Offered
+  // alongside 3.5 rather than replacing it until the two have been compared;
+  // not yet tried live.
+  {
+    provider: "gemini",
+    model: "gemini-transcribe-live-1",
+    label: "Gemini Transcribe Live 1 (raw)",
+  },
   // MAI-Transcribe-2's streaming version, offered only through the Vercel AI
   // Gateway (dtinth/vxbeamer#86): partials about each 0.3 s, the final
   // 0.33–0.49 s after the audio ends, and no sentence dropped across pauses.

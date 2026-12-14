@@ -53,7 +53,12 @@ export {
   PAXA_REALTIME_DEFAULT_MODEL,
 } from "./providers/paxa-realtime.ts";
 export type { PaxaRealtimeProviderConfig } from "./providers/paxa-realtime.ts";
-export { createGeminiLiveProvider, GEMINI_LIVE_DEFAULT_MODEL } from "./providers/gemini-live.ts";
+export {
+  createGeminiLiveProvider,
+  GEMINI_LIVE_DEFAULT_MODEL,
+  GEMINI_LIVE_PRICING,
+  GEMINI_TRANSCRIBE_LIVE_1,
+} from "./providers/gemini-live.ts";
 export type { GeminiLiveProviderConfig } from "./providers/gemini-live.ts";
 export { createAIGatewayProvider, AI_GATEWAY_DEFAULT_MODEL } from "./providers/ai-gateway.ts";
 export type { AIGatewayProviderConfig } from "./providers/ai-gateway.ts";

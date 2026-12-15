@@ -22,13 +22,13 @@ Everything here was run against live vendor endpoints on **2026-07-16**.
 
 OpenAI-compatible realtime protocol. `wss://dashscope-intl.aliyuncs.com/api-ws/v1/realtime?model=<id>`, `Authorization: Bearer`, `session.update` with `turn_detection: null` (Manual mode), audio base64 in `input_audio_buffer.append`.
 
-| model                                 | output                                                                                                                                   |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| model                                 | output                                                                                                                  |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `qwen3-asr-flash-realtime` (floating) | `project นี้เขียนด้วยภาษา TypeScript ใช้ framework ชื่อ Elysia โดย deploy ไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล.` |
 | `qwen3-asr-flash-realtime-2025-10-27` | `project นี้เขียนด้วยภาษา TypeScript ใช้ framework ชื่อ Elysia โดย deploy ไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล.` |
-| `qwen3-asr-flash-realtime-2026-02-10` | `โปรเจกต์นี้เขียนด้วยภาษา typescript ใช้ framework ชื่อ elixir โดย deploy ไปที่ railway และใช้ mongodb atlas เป็นผู้ให้บริการฐานข้อมูล`  |
+| `qwen3-asr-flash-realtime-2026-02-10` | `โปรเจกต์นี้เขียนด้วยภาษา typescript ใช้ framework ชื่อ elixir โดย deploy ไปที่ railway และใช้ mongodb atlas เป็นผู้ให้บริการฐานข้อมูล`   |
 | `qwen3-asr-flash-realtime` + Groq     | `project นี้เขียนด้วยภาษา TypeScript ใช้ framework ชื่อ Elysia โดย deploy ไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล.` |
-| `qwen3-omni-flash-realtime`           | **no result** — 60 s timeout. It speaks its own protocol, not this one; see the Qwen Omni (realtime) section.                            |
+| `qwen3-omni-flash-realtime`           | **no result** — 60 s timeout. It speaks its own protocol, not this one; see the Qwen Omni (realtime) section.           |
 
 Usage reported: `dashscope:qwen3-asr-flash:seconds` quantity **10**, unit price `$0.000035` → `$0.000350`.
 With Groq, additionally: `groq:openai/gpt-oss-120b:input-tokens` **224** @ `$1.5e-7`, `output-tokens` **~160** @ `$6e-7` → `$0.000479` total.
@@ -48,8 +48,8 @@ prompt is part of the input**:
 
 > `Transcribe this audio verbatim. Output only the transcript.`
 
-| model                | output                                                                                                                                 | wall  |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| model                | output                                                                                                             | wall  |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------ | ----- |
 | `qwen3.5-omni-plus`  | `โปรเจกต์นี้เขียนด้วยภาษา TypeScript ใช้เฟรมเวิร์กชื่อ Elysia โดย deploy ไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล` | 1.7 s |
 | `qwen3-omni-flash`   | `โปรเจกต์นี้เขียนด้วยภาษา TypeScript ใช้เฟรมเวิร์กชื่อ Elysia โดย Deploy ไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล` | 1.7 s |
 | `qwen3.5-omni-flash` | `โปรเจกต์นี้เขียนด้วยภาษา TypeScript ใช้เฟรมเวิร์กชื่อ Alecia โดย deploy ไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล` | 1.7 s |
@@ -89,10 +89,10 @@ so the instruction is part of the input**:
 
 > `Transcribe the user's audio verbatim. Output only the transcript, nothing else.`
 
-| model                         | output                                                                                                                                  |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `qwen3.5-omni-plus-realtime`  | `โปรเจกต์นี้เขียนด้วยภาษา TypeScript ใช้เฟรมเวิร์กชื่อ Elysia โดย deploy ไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล`  |
-| `qwen3.5-omni-flash-realtime` | `โปรเจกต์นี้เขียนด้วยภาษา TypeScript ใช้เฟรมเวิร์กชื่อ Elysia โดย deploy ไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล`  |
+| model                         | output                                                                                                                 |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `qwen3.5-omni-plus-realtime`  | `โปรเจกต์นี้เขียนด้วยภาษา TypeScript ใช้เฟรมเวิร์กชื่อ Elysia โดย deploy ไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล`     |
+| `qwen3.5-omni-flash-realtime` | `โปรเจกต์นี้เขียนด้วยภาษา TypeScript ใช้เฟรมเวิร์กชื่อ Elysia โดย deploy ไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล`     |
 | `qwen3-omni-flash-realtime`   | `Project นี้เขียนด้วยภาษา TypeScript ใช้ framework ชื่อ Elysia โดย deploy ไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล` |
 
 Billing is in **tokens**:
@@ -115,10 +115,10 @@ Independently of the model's own output, a session may name an ASR model in
 `conversation.item.input_audio_transcription.*`. **This is not the omni model
 transcribing** — it is a different model running alongside:
 
-| `session.input_audio_transcription`                | `conversation.item.input_audio_transcription.completed`                                                                                  |
-| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `session.input_audio_transcription`                | `conversation.item.input_audio_transcription.completed`                                                                 |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `{ model: "gummy-realtime-v1" }`                   | `project นี้เขียนด้วยภาษา TypeScript ใช้ framework ชื่อ Elysia โดย deploy ไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล.` |
-| `{}` (no model named)                              | no event at all                                                                                                                          |
+| `{}` (no model named)                              | no event at all                                                                                                         |
 | `{ model: "qwen3-asr-flash-realtime-2025-10-27" }` | `project นี้เขียนด้วยภาษา TypeScript ใช้ framework ชื่อ Elysia โดย deploy ไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล.` |
 
 Note these differ from the omni model's own `response.text` output above: this
@@ -317,7 +317,7 @@ On the 9.2 s Thai fixture (about 30 sessions):
 - **Partials**: none in the first 2 s (the vendor says processing starts after the
   first 2 s of audio), the first at about 2.2 s after audio starts, then one a second.
   Each _replaces_ the one before. They are shaky: the first two are guesses (`Project
-นี้คืออะไรครับ?`) and one went to `Project ниии-- project` before recovering.
+  นี้คืออะไรครับ?`) and one went to `Project ниии-- project` before recovering.
 - **Commit to final**: 0.25-0.31 s at live pace in 5 of 5 sessions.
 - **Faster than real time works, and gives the same text.** The 9.2 s clip sent all at
   once finished in 1.5-1.8 s (5 sessions); a 28.7 s clip in 2.5 s; a 37.3 s clip of
@@ -488,8 +488,8 @@ Binary-framed protocol. `wss://voice.ap-southeast-1.bytepluses.com/api/v3/sauc/<
 | `bigmodel` + Groq   | 2.0                                | —                            | `Project Niagara TypeScript. Chai framework. Chai deploys material way from Chai MongoDB Atlassian common.`                                                                                                                                                                                                       |
 | `bigmodel_async`    | 2.0                                | —                            | **parse error** — `Unexpected token 's', "sult":{"ad"…`; frames appear to omit the sequence field our parser expects at byte 12                                                                                                                                                                                   |
 | `bigmodel_nostream` | 2.0                                | _(omitted)_                  | run 1: `Project Nick and Repasa TypeScript, Chai framework to Elisia to deploy material way, Let's say Mongodb at last, and two high baricantum common.`<br>run 2: `Project Nick and Repasa TypeScript Chai framework to Elisia to deploy material way Let's I'm going to be at last and put high巴厘干坦 common` |
-| `bigmodel_nostream` | 2.0                                | `th-TH`                      | `โปรเจกต์นี้เขียนด้วยภาษาไทป์สคริปต์ ใช้เฟรมเวิร์กชื่ออเลเซีย โดยดีพลอยไปที่เรลเวย์ และใช้มองโกดีบีแอทลาสเป็นผู้ให้บริการฐานข้อมูล.` _(2 runs, byte-identical)_                                                                                                                                                   |
-| `bigmodel_nostream` | 2.0                                | `en-US`                      | `โปรเจกต์นี้เขียนด้วยภาษาไทป์สคริปต์ใช้เฟรมเวิร์คชื่ออเลเซียโดยดีพลอยไปที่เรลเวย์และใช้มองโกดีบีแอทลาสเป็นผู้ให้บริการฐานข้อมูล.`                                                                                                                                                                                 |
+| `bigmodel_nostream` | 2.0                                | `th-TH`                      | `โปรเจกต์นี้เขียนด้วยภาษาไทป์สคริปต์ ใช้เฟรมเวิร์กชื่ออเลเซีย โดยดีพลอยไปที่เรลเวย์ และใช้มองโกดีบีแอทลาสเป็นผู้ให้บริการฐานข้อมูล.` _(2 runs, byte-identical)_                                                                                                                                                                               |
+| `bigmodel_nostream` | 2.0                                | `en-US`                      | `โปรเจกต์นี้เขียนด้วยภาษาไทป์สคริปต์ใช้เฟรมเวิร์คชื่ออเลเซียโดยดีพลอยไปที่เรลเวย์และใช้มองโกดีบีแอทลาสเป็นผู้ให้บริการฐานข้อมูล.`                                                                                                                                                                                                             |
 
 Usage reported: `byteplus:seedasr:seconds` quantity **10**, unit price `$0.0000417` → `$0.000417`.
 
@@ -501,28 +501,28 @@ Usage reported: `byteplus:seedasr:seconds` quantity **10**, unit price `$0.00004
 
 Run **2026-08-23**, not 2026-07-16 like the rest of this file. A single HTTP endpoint fanning out to many backing vendors: `POST https://openrouter.ai/api/v1/audio/transcriptions`, `Authorization: Bearer`, `multipart/form-data` with `model` and `file` fields. One request per model — the whole clip goes up as one WAV file, no pacing, no partials. Compared 19 models (dtinth/vxbeamer#86).
 
-| model                                                             | output                                                                                                                                                                                                                                                                                                                         | cost      |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- |
-| `nvidia/nemotron-3.5-asr-streaming-multilingual-0.6b`             | `โ ป ร เ จ ็ ก ต ์ น ี ้ เ ข ี ย น ด ้ ว ย ภ า ษ า ไ ท ป ์ ส ค ร ิ ป ใ ช ้ เ ฟ ร ม เ ว ิ ร ์ ค ช ื ่ อ เ อ เ ล เ ซ ี ย โ ด ย ด ี พ ล อ ย ไ ป ท ี ่ เ ร ล เ ว ย ์ แ ล ะ ใ ช ้ ม อ ง โ ก ด ี บ ี แ อ ต ล า ส เ ป ็ น ผ ู ้ ใ ห ้ บ ร ิ ก า ร ฐ า น ข ้ อ ม ู ล` — every character space-separated, unusable as-is                | $0.000031 |
-| `mistralai/voxtral-small-24b-2507-stt`                            | `Project này được viết bằng ngôn ngữ TypeScript, sử dụng framework tên là Elysia để deploy về Railway và sử dụng MongoDB Atlas là người cung cấp cơ sở dữ liệu.` — Vietnamese, not Thai                                                                                                                                        | $0.000461 |
-| `mistralai/voxtral-mini-3b-2507`                                  | `Project này viết bằng ngôn ngữ TypeScript, sử dụng framework tên là Elecia được triển khai trên Railway và sử dụng MongoDB Atlas làm cơ sở dữ liệu.` — Vietnamese, not Thai                                                                                                                                                   | $0.000154 |
-| `qwen/qwen3-asr-1.7b`                                             | `โปรเจกtnี้เขียนด้วยภาษา TypeScript ใช้เฟรมเวิร์กชื่อเอลิเซียโดยดิโพยไปที่เรลเวสและใช้มองโกดีบีแอตลาสเป็นผู้ให้บริการฐานข้อมูล`                                                                                                                                                                                                | $0.000069 |
+| model                                                             | output                                                                                                                                                                                                                                                                                                       | cost      |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- |
+| `nvidia/nemotron-3.5-asr-streaming-multilingual-0.6b`             | `โ ป ร เ จ ็ ก ต ์ น ี ้ เ ข ี ย น ด ้ ว ย ภ า ษ า ไ ท ป ์ ส ค ร ิ ป ใ ช ้ เ ฟ ร ม เ ว ิ ร ์ ค ช ื ่ อ เ อ เ ล เ ซ ี ย โ ด ย ด ี พ ล อ ย ไ ป ท ี ่ เ ร ล เ ว ย ์ แ ล ะ ใ ช ้ ม อ ง โ ก ด ี บ ี แ อ ต ล า ส เ ป ็ น ผ ู ้ ใ ห ้ บ ร ิ ก า ร ฐ า น ข ้ อ ม ู ล` — every character space-separated, unusable as-is                          | $0.000031 |
+| `mistralai/voxtral-small-24b-2507-stt`                            | `Project này được viết bằng ngôn ngữ TypeScript, sử dụng framework tên là Elysia để deploy về Railway và sử dụng MongoDB Atlas là người cung cấp cơ sở dữ liệu.` — Vietnamese, not Thai                                                                                                                      | $0.000461 |
+| `mistralai/voxtral-mini-3b-2507`                                  | `Project này viết bằng ngôn ngữ TypeScript, sử dụng framework tên là Elecia được triển khai trên Railway và sử dụng MongoDB Atlas làm cơ sở dữ liệu.` — Vietnamese, not Thai                                                                                                                                 | $0.000154 |
+| `qwen/qwen3-asr-1.7b`                                             | `โปรเจกtnี้เขียนด้วยภาษา TypeScript ใช้เฟรมเวิร์กชื่อเอลิเซียโดยดิโพยไปที่เรลเวสและใช้มองโกดีบีแอตลาสเป็นผู้ให้บริการฐานข้อมูล`                                                                                                                                                                                                      | $0.000069 |
 | `qwen/qwen3-asr-0.6b`                                             | `โปรเจกต์นี้เขียนด้วยภาษา TypeScript ใช้ framework ชื่อ Ellassay โดย Deploy ไปที่ Railway และใช้ Mongo DB Atlas เป็นผู้ให้บริการฐานข้อมูล`                                                                                                                                                                                     | $0.000031 |
-| `openai/gpt-transcribe`                                           | `โปรเจกต์นี้เขียนด้วยภาษาไทป์สคริปต์ ใช้เฟรมเวิร์กชื่อ Elysia โดยดีพลอยไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล`                                                                                                                                                                                           | $0.000750 |
-| `fish-audio/transcribe-1`                                         | `โปรเจกtnี้เขียนด้วยภาษา TypeScript ใช้เฟรมเวิร์กชื่อเอลิเซียโดยดิโพยไปที่เรลเวสและใช้มองโกดีบีแอตลาสเป็นผู้ให้บริการฐานข้อมูล`                                                                                                                                                                                                | $0.001000 |
-| `x-ai/grok-stt-1.0`                                               | first try: **error** (404) — `No endpoints available matching your guardrail restrictions and data policy`, fixed by a privacy-setting change on the account; retry: `โปรเจกต์นี้เขียนด้วยภาษาไทปสคริปต์ ใช้เฟรมเวิร์กชื่อเอลิเซียโดยดิปลอยไปที่เรลเวลและใช้มงโก้ดีบีแอทลาสเป็นผู้ให้บริการฐานข้อมูล`                          | $0.000256 |
-| `deepgram/nova-3`                                                 | `Project Nikon Repaza TypeScript, Chai Framework, Shai Alesia, the deploy material way like Shai MongoDB Atlas and Puhai Baligantan Komun.` — English only, no Thai script                                                                                                                                                     | $0.000661 |
-| `microsoft/mai-transcribe-1.5`                                    | `โปรเจกต์นี้เขียนด้วยภาษา TypeScript ใช้เฟรมเวิร์กชื่อ Elysia โดย deploy ไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล`                                                                                                                                                                                         | $0.001000 |
-| `nvidia/parakeet-tdt-0.6b-v3`                                     | `Project Nichian Repasa Type script Chi Framework Shield Alicia deploy Battery Railway La Chi Mongo DB Atlas Bent Punha Belgantan Comun.` — English only, no Thai script                                                                                                                                                       | $0.000230 |
-| `mistralai/voxtral-mini-transcribe`                               | `проектни хриен дуэ пасат TypeScript, шай фреймвэрк шью Elysia дуэ деплой бай ти railway, лэ шай MongoDB Atlas бен пухэй барікан тхан хамун.` — Cyrillic transliteration, not Thai                                                                                                                                             | $0.000495 |
+| `openai/gpt-transcribe`                                           | `โปรเจกต์นี้เขียนด้วยภาษาไทป์สคริปต์ ใช้เฟรมเวิร์กชื่อ Elysia โดยดีพลอยไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล`                                                                                                                                                                                                 | $0.000750 |
+| `fish-audio/transcribe-1`                                         | `โปรเจกtnี้เขียนด้วยภาษา TypeScript ใช้เฟรมเวิร์กชื่อเอลิเซียโดยดิโพยไปที่เรลเวสและใช้มองโกดีบีแอตลาสเป็นผู้ให้บริการฐานข้อมูล`                                                                                                                                                                                                      | $0.001000 |
+| `x-ai/grok-stt-1.0`                                               | first try: **error** (404) — `No endpoints available matching your guardrail restrictions and data policy`, fixed by a privacy-setting change on the account; retry: `โปรเจกต์นี้เขียนด้วยภาษาไทปสคริปต์ ใช้เฟรมเวิร์กชื่อเอลิเซียโดยดิปลอยไปที่เรลเวลและใช้มงโก้ดีบีแอทลาสเป็นผู้ให้บริการฐานข้อมูล`                                    | $0.000256 |
+| `deepgram/nova-3`                                                 | `Project Nikon Repaza TypeScript, Chai Framework, Shai Alesia, the deploy material way like Shai MongoDB Atlas and Puhai Baligantan Komun.` — English only, no Thai script                                                                                                                                   | $0.000661 |
+| `microsoft/mai-transcribe-1.5`                                    | `โปรเจกต์นี้เขียนด้วยภาษา TypeScript ใช้เฟรมเวิร์กชื่อ Elysia โดย deploy ไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล`                                                                                                                                                                                           | $0.001000 |
+| `nvidia/parakeet-tdt-0.6b-v3`                                     | `Project Nichian Repasa Type script Chi Framework Shield Alicia deploy Battery Railway La Chi Mongo DB Atlas Bent Punha Belgantan Comun.` — English only, no Thai script                                                                                                                                     | $0.000230 |
+| `mistralai/voxtral-mini-transcribe`                               | `проектни хриен дуэ пасат TypeScript, шай фреймвэрк шью Elysia дуэ деплой бай ти railway, лэ шай MongoDB Atlas бен пухэй барікан тхан хамун.` — Cyrillic transliteration, not Thai                                                                                                                           | $0.000495 |
 | `qwen/qwen3-asr-flash-2026-02-10`                                 | `โปรเจกต์นี้เขียนด้วยภาษา typescript ใช้ framework ชื่อ elixir โดย deploy ไปที่ railway และใช้ mongodb atlas เป็นผู้ให้บริการฐานข้อมูล`                                                                                                                                                                                        | $0.000315 |
-| `google/chirp-3`                                                  | `Project นี้ เขียน ด้วย ภาษา TypeScript ใช้ Framework ชื่อ Elysia โดย Deploy ไป ที่ Railway และ ใช้ MongoDB Atlas เป็น ผู้ ให้ บริการ ฐาน ข้อ มูล` — word-space-separated Thai                                                                                                                                                 | $0.002667 |
-| `openai/gpt-4o-mini-transcribe`                                   | `โปรเจคนี้เขียนด้วยภาษาไทป์สคริปต์ ใช้เฟรมเวิร์คชื่ออีเลเซีย โดยดีพลอยไปที่เรลเวย์ และใช้มองโกดีบีแอตลาสเป็นผู้ให้บริการฐานข้อมูล`                                                                                                                                                                                             | $0.000410 |
-| `openai/whisper-large-v3-turbo`                                   | `โปรเจ็กต์นี้เขียนด้วยภาษา TypeScript ใช้ framework ชื่อ Alixier โดย Deploy ไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล`                                                                                                                                                                                      | $0.000031 |
-| `openai/whisper-large-v3`                                         | `โปรเจคนี้เขียนด้วยภาษา TypeScript ใช้ Framework ชื่อ Elysia โดย deploy ไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล`                                                                                                                                                                                          | $0.000069 |
-| `openai/whisper-1`                                                | `โปรเจคนี้เขียนด้วยภาษา TypeScript ใช้ Framework ชื่อ Elysia โดย Deploy ไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล`                                                                                                                                                                                          | $0.001000 |
+| `google/chirp-3`                                                  | `Project นี้ เขียน ด้วย ภาษา TypeScript ใช้ Framework ชื่อ Elysia โดย Deploy ไป ที่ Railway และ ใช้ MongoDB Atlas เป็น ผู้ ให้ บริการ ฐาน ข้อ มูล` — word-space-separated Thai                                                                                                                                                | $0.002667 |
+| `openai/gpt-4o-mini-transcribe`                                   | `โปรเจคนี้เขียนด้วยภาษาไทป์สคริปต์ ใช้เฟรมเวิร์คชื่ออีเลเซีย โดยดีพลอยไปที่เรลเวย์ และใช้มองโกดีบีแอตลาสเป็นผู้ให้บริการฐานข้อมูล`                                                                                                                                                                                                       | $0.000410 |
+| `openai/whisper-large-v3-turbo`                                   | `โปรเจ็กต์นี้เขียนด้วยภาษา TypeScript ใช้ framework ชื่อ Alixier โดย Deploy ไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล`                                                                                                                                                                                       | $0.000031 |
+| `openai/whisper-large-v3`                                         | `โปรเจคนี้เขียนด้วยภาษา TypeScript ใช้ Framework ชื่อ Elysia โดย deploy ไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล`                                                                                                                                                                                         | $0.000069 |
+| `openai/whisper-1`                                                | `โปรเจคนี้เขียนด้วยภาษา TypeScript ใช้ Framework ชื่อ Elysia โดย Deploy ไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล`                                                                                                                                                                                         | $0.001000 |
 | `openai/gpt-4o-transcribe`                                        | `โปรเจกต์นี้เขียนด้วยภาษา TypeScript ใช้ Framework ชื่อ Elysia โดย deploy ไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล`                                                                                                                                                                                        | $0.000600 |
-| `microsoft/mai-transcribe-2` (run **2026-09-06**, on release day) | `โพรเจกต์นี้เขียนด้วยภาษา TypeScript ใช้เฟรมเวิร์กชื่อ Elysia โดย deploy ไปที่ Railways และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล` — two small misses: `โพรเจกต์` instead of `โปรเจกต์`, and `Railways` instead of `Railway`                                                                                              | $0.000278 |
+| `microsoft/mai-transcribe-2` (run **2026-09-06**, on release day) | `โพรเจกต์นี้เขียนด้วยภาษา TypeScript ใช้เฟรมเวิร์กชื่อ Elysia โดย deploy ไปที่ Railways และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล` — two small misses: `โพรเจกต์` instead of `โปรเจกต์`, and `Railways` instead of `Railway`                                                                                                  | $0.000278 |
 | `meta/muse-voice-transcribe-1.0` (run **2026-09-17**)             | `โปรเจกต์นี้เขียนด้วยภาษา TypeScript ใช้ framework ชื่อ Elysia โดย deploy ไปที่ railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล` — every word right; `framework` kept in Latin rather than transliterated (a style choice, arguably clearer, not an error), `railway` only differs from the reference by capitalization | $0.000464 |
 
 `microsoft/mai-transcribe-1.5` is the one added as a `vxasr` configuration (`openrouter/microsoft/mai-transcribe-1.5`) — see `../packages/vxasr/src/providers/openrouter.ts`. Cost is what the vendor's `usage.cost` field reports directly, in USD, not a rate needing multiplication like every other section in this file.
@@ -537,8 +537,8 @@ Run **2026-08-23**, not 2026-07-16 like the rest of this file. A single HTTP end
 
 Run **2026-09-18**. Same model as the OpenRouter entry above (`muse-voice-transcribe-1.0`), spoken to directly over `wss://api.meta.ai/v1/asr/realtime` instead of through OpenRouter's batch wrapper — see `../packages/vxasr/src/providers/meta-muse.ts`. `PUSH_TO_TALK` mode, `PCM_16KHZ`, no `languageBias`.
 
-| output                                                                                                                                                                                                                                                                                                            | usage                                                                                                         | wall  | first partial |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----- | ------------- |
+| output                                                                                                                                                                                                                                                                                      | usage                                                                                                         | wall  | first partial |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----- | ------------- |
 | `โปรเจกต์นี้เขียนด้วยภาษา TypeScript ใช้เฟรมเวิร์กชื่อ Alessia โดย deploy ไปที่ Railway และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล` — two misses the OpenRouter batch route on the same model did not make: `เฟรมเวิร์ก` (transliterated) instead of `framework` in Latin, and `Elysia` came out as `Alessia` | $0.0005 (10 s billed, rounded up from the clip's 9.218 s — coarser than OpenRouter's fractional-cost billing) | 5.1 s | 2.4 s         |
 
 Genuine streaming partials, unlike every OpenRouter model above (batch-only, no partials at all) — 24 partial updates arrived before the final. But the transcript itself is a regression from the batch route on this one clip: same underlying model, worse output. Not clear yet whether that is `PUSH_TO_TALK` mode specifically, missing `languageBias`, or just this endpoint's own defaults differing from whatever OpenRouter's wrapper sends — one run is not a verdict. Added as a configuration anyway (`meta/muse-voice-transcribe-1.0`, raw only) since the realtime partials are the whole reason this provider exists; the OpenRouter route stays available as a separate configuration for whichever a future eval favors.
@@ -552,11 +552,11 @@ Run **2026-09-22** (dtinth/vxbeamer#86). `POST https://api.paxalabs.com/v1/stt`,
 call, no pacing, no partials. Model `paxa-stt-lite-v1-preview`. Four clips,
 both `convention` values, 3 runs each.
 
-| clip                    | output                                                                                                                                  |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| English, 2.0 s          | `But it only happens sometimes.`                                                                                                        |
-| Thai, 2.1 s             | `เห็นด้วยตามที่แนะนำครับผม`                                                                                                             |
-| eval-set, 13.0 s        | `เออมันจะมี issue นึงที่เกี่ยวกับ sandbox provider อืมคิดว่ามีอะไรที่ต้องเคาะไหมในนั้น`                                                 |
+| clip                    | output                                                                                                              |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| English, 2.0 s          | `But it only happens sometimes.`                                                                                    |
+| Thai, 2.1 s             | `เห็นด้วยตามที่แนะนำครับผม`                                                                                              |
+| eval-set, 13.0 s        | `เออมันจะมี issue นึงที่เกี่ยวกับ sandbox provider อืมคิดว่ามีอะไรที่ต้องเคาะไหมในนั้น`                                              |
 | `test-audio.bin`, 9.2 s | `โพรเจกต์นี้เขียนด้วยภาษา TypeScript ใช้เฟรมเวิร์กชื่อ Elysia โดย deploy ไปที่ Railways และใช้ MongoDB Atlas เป็นผู้ให้บริการฐานข้อมูล` |
 
 **Byte-identical across all three runs of every clip** — 1 distinct output
@@ -681,9 +681,9 @@ Run **2026-10-02** (dtinth/vxbeamer#86). `microsoft/mai-transcribe-2-streaming`,
 | `test-audio.bin`, realtime, n=5                | 342–491 ms                 | as batch `mai-transcribe-2`: correct except `Railways`; `framework` in Latin or Thai varies |
 | `test-audio.bin`, fast dump                    | 3.2 s                      | the same                                                                                    |
 | A, 3 s pause, B, 2 s pause, C (Gemini section) | 348 ms                     | **all three sentences**                                                                     |
-| A, 0.3 s pause, B                              | 433 ms                     | both sentences, `เห็นด้วย` correct                                                          |
+| A, 0.3 s pause, B                              | 433 ms                     | both sentences, `เห็นด้วย` correct                                                            |
 | the same sentence twice, 3 s pause             | 349 ms                     | both copies                                                                                 |
-| eval-set clip, 13.0 s                          | 352 ms                     | `เอ่อมันจะมี issue นึงที่...` (fillers kept, `issue` correct)                               |
+| eval-set clip, 13.0 s                          | 352 ms                     | `เอ่อมันจะมี issue นึงที่...` (fillers kept, `issue` correct)                                     |
 | English 2.0 s / Thai 2.1 s                     | 345 / 329 ms               | both correct                                                                                |
 | 3 s of silence                                 | 344 ms                     | empty final                                                                                 |
 
@@ -701,8 +701,8 @@ $0.54 per hour of audio (the gateway's listed price).
 
 Run **2026-09-12**. Same OpenAI-compatible transcription shape as OpenRouter: `POST https://api.opentyphoon.ai/v1/audio/transcriptions`, `Authorization: Bearer`, `multipart/form-data` with `model` and `file`. One request, no pacing, no partials (dtinth/vxbeamer#86).
 
-| model                  | output                                                                                                                                                                                                                                                                                            | usage                                                                      | wall  |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ----- |
+| model                  | output                                                                                                                                                                                                                                                                       | usage                                                                      | wall  |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ----- |
 | `typhoon-asr-realtime` | `โปรเจกต์นี้เขียนด้วยภาษา Thaiscribe ใช้เฟรมวิกชื่อเอเลเซียโดย Deply ไปที่ Realway และใช้ mango Debe Adlus เป็นผู้ให้บริการฐานข้อมูล` — every English loanword garbled: `TypeScript`→`Thaiscribe`, `Elysia`→`เอเลเซีย`, `deploy`→`Deply`, `Railway`→`Realway`, `MongoDB Atlas`→`mango Debe Adlus` | 460 input (audio) + 74 output = 534 tokens, no cost figure in the response | 1.6 s |
 
 The response carries no dollar cost, only a token count (`usage.type: "tokens"`) — the docs don't publish per-token pricing either. Not added as a configuration: on this fixture every English technical term came out wrong, worse than every other Thai-capable model already compared above.
@@ -715,8 +715,8 @@ Identical input, repeated. **These are the same request each time.**
 
 ### `qwen3-asr-flash-realtime`, pacing compared, n=3 each
 
-| pacing                  | wall   | outputs (first word)        |
-| ----------------------- | ------ | --------------------------- |
+| pacing                  | wall   | outputs (first word)       |
+| ----------------------- | ------ | -------------------------- |
 | fast dump (no delay)    | 0.65 s | `โปรเจกต์` ×3               |
 | realtime (100 ms/chunk) | 9.49 s | `project` ×2, `โปรเจกต์` ×1 |
 
@@ -730,7 +730,7 @@ Fisher's exact on 3/3 vs 1/3 ≈ **0.4**; this sample does not establish a pacin
 | --- | ------------------- |
 | 1   | `project`           |
 | 2   | `project`           |
-| 3   | `โปรเจกต์`          |
+| 3   | `โปรเจกต์`           |
 
 Same audio, same configuration, same pacing.
 
@@ -768,11 +768,11 @@ not what the instruction was aimed at, so noted rather than claimed.
 the Thai script rule unconditionally, which reads as a claim about the output
 rather than a rule about Thai. Re-run on a 2.0 s English clip, n=10:
 
-| instruction                                     | output in Thai script | transcript                                            |
-| ----------------------------------------------- | --------------------- | ----------------------------------------------------- |
-| `Transcribe … verbatim` (older)                 | 0/10                  | `But it only happens sometimes.`                      |
+| instruction                                     | output in Thai script | transcript                                    |
+| ----------------------------------------------- | --------------------- | --------------------------------------------- |
+| `Transcribe … verbatim` (older)                 | 0/10                  | `But it only happens sometimes.`              |
 | unconditional Thai rule                         | **10/10**             | `แต่มันเกิดขึ้นแค่บางครั้ง` and four other renderings |
-| current, language named + Thai rule conditional | 0/10                  | `But it only happens sometimes.`                      |
+| current, language named + Thai rule conditional | 0/10                  | `But it only happens sometimes.`              |
 
 The current wording holds every result above on the Thai clips while fixing
 this, so the language clause costs nothing. A prompt that describes the

@@ -1,4 +1,4 @@
-import WebSocket from "ws";
+import { openWebSocket } from "../proxy.ts";
 import type { ASRCreateSessionOptions, ASRProvider, ASRSession } from "../asr.ts";
 import { BYTES_PER_SECOND } from "../audio.ts";
 import { createBufferedSocketSession } from "./bufferedSocketSession.ts";
@@ -115,7 +115,7 @@ export function createElevenLabsProvider(config: ElevenLabsProviderConfig): ASRP
 
   return {
     createSession(callbacks: ASRCreateSessionOptions): ASRSession {
-      const ws = new WebSocket(url, { headers: { "xi-api-key": config.apiKey } });
+      const ws = openWebSocket(url, { headers: { "xi-api-key": config.apiKey } });
 
       let started = false;
       let endRequested = false;

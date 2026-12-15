@@ -116,3 +116,4 @@ export {
   createDefaultConfigurationCatalogue,
   groqDecorator,
 } from "./builtin.ts";
+export { openWebSocket, proxyAgentFor, useProxyFromEnv } from "./proxy.ts";

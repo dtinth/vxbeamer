@@ -1,4 +1,4 @@
-import WebSocket from "ws";
+import { openWebSocket } from "../proxy.ts";
 import type { ASRCreateSessionOptions, ASRProvider, ASRSession } from "../asr.ts";
 import { createBufferedSocketSession } from "./bufferedSocketSession.ts";
 import { PAXA_USD_PER_CREDIT } from "./paxa.ts";
@@ -57,7 +57,7 @@ export function createPaxaRealtimeProvider(config: PaxaRealtimeProviderConfig): 
 
   return {
     createSession(callbacks: ASRCreateSessionOptions): ASRSession {
-      const ws = new WebSocket(config.baseUrl ?? DEFAULT_BASE_URL, {
+      const ws = openWebSocket(config.baseUrl ?? DEFAULT_BASE_URL, {
         headers: { Authorization: `Bearer ${config.apiKey}` },
       });
 

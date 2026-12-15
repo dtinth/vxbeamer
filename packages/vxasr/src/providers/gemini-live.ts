@@ -1,4 +1,4 @@
-import WebSocket from "ws";
+import { openWebSocket } from "../proxy.ts";
 import type { ASRCreateSessionOptions, ASRProvider, ASRSession } from "../asr.ts";
 import { BYTES_PER_SECOND } from "../audio.ts";
 import { createBufferedSocketSession } from "./bufferedSocketSession.ts";
@@ -90,7 +90,7 @@ export function createGeminiLiveProvider(config: GeminiLiveProviderConfig): ASRP
   return {
     createSession(callbacks: ASRCreateSessionOptions): ASRSession {
       const url = `${config.baseUrl ?? DEFAULT_BASE_URL}?key=${encodeURIComponent(config.apiKey)}`;
-      const ws = new WebSocket(url);
+      const ws = openWebSocket(url);
 
       // Push-to-talk gives one final per recording, but joining costs nothing
       // and keeps every word if the vendor ever splits one.

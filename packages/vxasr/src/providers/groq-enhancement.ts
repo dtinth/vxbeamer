@@ -1,5 +1,6 @@
 import Groq from "groq-sdk";
 import type { ASRCreateSessionOptions, ASRProvider, ASRSession } from "../asr.ts";
+import { proxyAgentFor } from "../proxy.ts";
 
 const GROQ_INPUT_PRICE_PER_TOKEN = 0.15e-6;
 const GROQ_OUTPUT_PRICE_PER_TOKEN = 0.6e-6;
@@ -34,7 +35,10 @@ export function withGroqEnhancement(
   provider: ASRProvider,
   config: GroqEnhancementConfig = {},
 ): ASRProvider {
-  const groq = new Groq({ apiKey: config.apiKey });
+  const groq = new Groq({
+    apiKey: config.apiKey,
+    httpAgent: proxyAgentFor("https://api.groq.com"),
+  });
 
   return {
     createSession(callbacks: ASRCreateSessionOptions): ASRSession {

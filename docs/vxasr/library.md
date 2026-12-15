@@ -127,6 +127,11 @@ Both are also available as `vxasr/audio`. It has no vendor dependencies. That su
 `SAMPLE_RATE`, `BITS_PER_SAMPLE`, `CHANNELS`, `BYTES_PER_SECOND`
 : The audio format, as constants.
 
+`useProxyFromEnv()`
+: Sends `fetch` calls through the proxy in `HTTPS_PROXY`, `HTTP_PROXY` or `ALL_PROXY`. Call it once at startup.
+WebSockets don't need it. They read the same variables on every connect.
+SOCKS proxies work too. The {doc}`server's proxy notes <../server/configuration>` have the details.
+
 More is exported too, for code that needs a provider the default catalogue doesn't offer:
 
 - the individual providers: `createQwenProvider`, `createOpenAIProvider` and the rest

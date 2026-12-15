@@ -37,6 +37,29 @@ You configure the server with environment variables. Here they all are.
 | `QWEN_OMNI_STICKY_LINGER_MS`         | No               | How long an unused Qwen Omni connection is kept open after a recording, for the next one from the same client (default: `30000`)                                                                      |
 | `QWEN_OMNI_STICKY_MAX_AUDIO_SECONDS` | No               | Audio a kept Qwen Omni connection may carry across recordings before it is retired (default: `180`)                                                                                                   |
 
+## Outbound proxy
+
+The server can reach the vendors through a proxy.
+
+- Set the usual variables:
+  - `HTTPS_PROXY` covers the vendors. They're all on `https://` or `wss://`.
+  - `HTTP_PROXY` covers plain `http://` and `ws://` addresses.
+  - `ALL_PROXY` fills in for whichever of those two isn't set.
+  - `NO_PROXY` lists hosts to reach directly, e.g. `localhost,.internal`.
+- The proxy can be:
+  - an HTTP proxy, like `http://proxy.example:3128`
+  - a SOCKS proxy, like `socks5://127.0.0.1:1080`
+    - With `socks5h://`, the proxy looks up host names.
+- Everything outbound goes through it:
+  - the vendors' WebSockets and HTTP calls
+  - Groq post-processing
+  - OIDC discovery
+  - the webhook (list its host in `NO_PROXY` if it's on your network)
+- The server logs the proxy at startup, with any password hidden.
+- It needs Node 26, which the Docker image has.
+  - On older Node, WebSockets still use the proxy. Plain HTTP calls only do with `NODE_USE_ENV_PROXY=1`.
+  - Node calls its SOCKS support for HTTP calls experimental, so it prints a warning once.
+
 ## Eval storage
 
 This is where eval **votes** and **eval-sets** are saved.

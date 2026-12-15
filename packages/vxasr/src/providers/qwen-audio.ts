@@ -1,4 +1,4 @@
-import WebSocket from "ws";
+import { openWebSocket } from "../proxy.ts";
 import { randomUUID } from "crypto";
 import type { ASRCreateSessionOptions, ASRProvider, ASRSession, UsageRecord } from "../asr.ts";
 import { createBufferedSocketSession } from "./bufferedSocketSession.ts";
@@ -132,7 +132,7 @@ export function createQwenAudioProvider(config: QwenAudioProviderConfig): ASRPro
 
   return {
     createSession(callbacks: ASRCreateSessionOptions): ASRSession {
-      const ws = new WebSocket(url, {
+      const ws = openWebSocket(url, {
         headers: { Authorization: `bearer ${config.apiKey}` },
       });
       const taskId = randomUUID().replaceAll("-", "");

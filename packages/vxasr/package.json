@@ -40,6 +40,9 @@
     "@ai-sdk/gateway": "catalog:",
     "ai": "catalog:",
     "groq-sdk": "^0.15.0",
+    "https-proxy-agent": "catalog:",
+    "proxy-from-env": "catalog:",
+    "socks-proxy-agent": "catalog:",
     "ws": "^8.18.3"
   },
   "devDependencies": {

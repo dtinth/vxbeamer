@@ -1,4 +1,5 @@
 import WebSocket from "ws";
+import { openWebSocket } from "../proxy.ts";
 import type { ASRCreateSessionOptions, ASRProvider, ASRSession, UsageRecord } from "../asr.ts";
 import { createBufferedSocketSession } from "./bufferedSocketSession.ts";
 import { isValidWorkspaceId, redactWorkspaceId } from "./workspace.ts";
@@ -325,7 +326,7 @@ export function createQwenOmniProvider(config: QwenOmniProviderConfig): ASRProvi
       const ws =
         reusing && existing
           ? existing.ws
-          : new WebSocket(url, {
+          : openWebSocket(url, {
               headers: {
                 Authorization: `Bearer ${config.apiKey}`,
                 "OpenAI-Beta": "realtime=v1",

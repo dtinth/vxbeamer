@@ -1,7 +1,9 @@
 FROM node:24-slim AS builder
 
 RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
-RUN npm install -g vite-plus
+# Pinned to the version the workspace catalog pins `vite-plus` to, as in CI.
+# Unpinned, a newer global `vp` no longer finds pnpm and `vp install` fails.
+RUN npm install -g vite-plus@0.2.4
 
 ENV CI=true
 WORKDIR /app

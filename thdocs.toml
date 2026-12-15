@@ -1,3 +1,5 @@
 [site]
 title = "vxbeamer"
 author = "Thai Pangsakulyanont"
+version = "packages/vxasr/package.json"
+genindex = true

@@ -1,12 +1,6 @@
 import { beforeEach, expect, test, vi } from "vite-plus/test";
 import { createStorage } from "./testStorage.ts";
 
-const handleDesktopSwipeBehavior = vi.fn();
-
-vi.mock("./desktop.ts", () => ({
-  handleDesktopSwipeBehavior,
-}));
-
 function encodeToken(payload: Record<string, unknown>): string {
   const base64 = btoa(JSON.stringify(payload))
     .replace(/\+/g, "-")
@@ -17,7 +11,6 @@ function encodeToken(payload: Record<string, unknown>): string {
 
 beforeEach(() => {
   vi.resetModules();
-  handleDesktopSwipeBehavior.mockReset();
   vi.unstubAllGlobals();
   vi.stubGlobal("localStorage", createStorage());
   vi.stubGlobal("window", { location: { origin: "https://example.com" } });
@@ -32,15 +25,6 @@ test("stores and loads session token from localStorage", async () => {
 
   clearSessionToken();
   expect($sessionToken.get()).toBeNull();
-});
-
-test("stores desktop swipe behavior in localStorage", async () => {
-  const { $desktopSwipeBehavior, setDesktopSwipeBehavior } = await import("./store.ts");
-
-  expect($desktopSwipeBehavior.get()).toBe("none");
-
-  setDesktopSwipeBehavior("paste");
-  expect($desktopSwipeBehavior.get()).toBe("paste");
 });
 
 test("stores audio processing mode in localStorage", async () => {
@@ -273,9 +257,7 @@ test("a snapshot that legitimately includes the recording's message still reconc
 });
 
 test("deduplicates swiped SSE events that reuse the same event id", async () => {
-  const { applySSEEvent, setDesktopSwipeBehavior } = await import("./store.ts");
-
-  setDesktopSwipeBehavior("paste");
+  const { applySSEEvent, $lastSwipedMessage } = await import("./store.ts");
 
   const message = {
     id: "message-1",
@@ -286,8 +268,9 @@ test("deduplicates swiped SSE events that reuse the same event id", async () => 
   };
 
   applySSEEvent({ type: "swiped", eventId: "event-1", message });
+  const first = $lastSwipedMessage.get();
   applySSEEvent({ type: "swiped", eventId: "event-1", message });
 
-  expect(handleDesktopSwipeBehavior).toHaveBeenCalledTimes(1);
-  expect(handleDesktopSwipeBehavior).toHaveBeenCalledWith("paste", "Hello from swipe");
+  expect(first?.messageId).toBe("message-1");
+  expect($lastSwipedMessage.get()).toBe(first);
 });

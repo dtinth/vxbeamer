@@ -27,10 +27,9 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Catches the sign-in redirect the same way the desktop app's
-                 own flow does: the browser lands on vxbeamer's hosted web
-                 app, and the operator copies the code shown there back into
-                 this app by hand (dtinth/vxbeamer#86). No deep link needed. -->
+            <!-- No deep link for the sign-in redirect: the browser lands on
+                 vxbeamer's hosted web app, and the operator copies the code
+                 shown there back into this app by hand (dtinth/vxbeamer#86). -->
         </activity>
 
         <!-- Woken by the system the moment the watch opens a channel, even

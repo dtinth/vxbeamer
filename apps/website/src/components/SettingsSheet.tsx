@@ -4,7 +4,6 @@ import {
   $audioProcessingMode,
   $autoCopy,
   $backendUrl,
-  $desktopSwipeBehavior,
   $recordingButtonSize,
   $sessionToken,
   $transcriptListMode,
@@ -15,7 +14,6 @@ import {
   clearSessionToken,
   setAudioProcessingMode,
   setAutoCopy,
-  setDesktopSwipeBehavior,
   setRecordingButtonSize,
   setTranscriptListMode,
   setWakeLockMode,
@@ -27,7 +25,6 @@ import {
 } from "../store.ts";
 import { parsePairingLink, redeemPairingCode, scanQrCode, type PairingLink } from "../pairing.ts";
 import { SettingsIcon } from "./SettingsIcon.tsx";
-import { isDesktopApp, type DesktopSwipeBehavior } from "../desktop.ts";
 
 export interface SettingsSheetProps {
   open?: boolean;
@@ -39,7 +36,6 @@ export function SettingsSheet({ open: controlledOpen, onOpenChange }: SettingsSh
   const backendUrl = useStore($backendUrl);
   const audioProcessingMode = useStore($audioProcessingMode);
   const autoCopy = useStore($autoCopy);
-  const desktopSwipeBehavior = useStore($desktopSwipeBehavior);
   const transcriptListMode = useStore($transcriptListMode);
   const recordingButtonSize = useStore($recordingButtonSize);
   const sessionToken = useStore($sessionToken);
@@ -52,7 +48,6 @@ export function SettingsSheet({ open: controlledOpen, onOpenChange }: SettingsSh
   const [pendingLink, setPendingLink] = useState<PairingLink | null>(null);
   const open = controlledOpen ?? uncontrolledOpen;
   const setOpen = onOpenChange ?? setUncontrolledOpen;
-  const isDesktop = isDesktopApp();
 
   const redeem = async (link: PairingLink) => {
     setPendingLink(null);
@@ -207,25 +202,6 @@ export function SettingsSheet({ open: controlledOpen, onOpenChange }: SettingsSh
             <option value="hidden">Hidden</option>
           </select>
         </div>
-
-        {isDesktop && (
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-(--m3-on-surface-variant) uppercase tracking-wider">
-                Remote swipe action
-              </span>
-            </div>
-            <select
-              value={desktopSwipeBehavior}
-              onChange={(e) => setDesktopSwipeBehavior(e.target.value as DesktopSwipeBehavior)}
-              className="w-full bg-(--m3-surface-container-highest) rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-(--m3-outline) appearance-none"
-            >
-              <option value="none">Do nothing</option>
-              <option value="copy">Copy to clipboard</option>
-              <option value="paste">Paste into active application</option>
-            </select>
-          </div>
-        )}
 
         <div className="pt-1 space-y-2">
           {sessionToken ? (

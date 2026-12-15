@@ -73,14 +73,3 @@ jobs:
     with:
       version: ${{ needs.release.outputs.release-version }}
       latest: true
-
-  publish-desktop:
-    name: Publish desktop bundles
-    needs: release
-    if: needs.release.outputs.published == 'true'
-    uses: ./.github/workflows/reusable-desktop.yml
-    permissions:
-      contents: write
-    with:
-      upload-artifacts: false
-      release-tag: ${{ needs.release.outputs.release-tag }}

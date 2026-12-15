@@ -1,5 +1,17 @@
 # backend
 
+## 0.7.0
+
+### Minor Changes
+
+- b03b192: Outbound connections honour `HTTPS_PROXY`, `HTTP_PROXY`, `ALL_PROXY` and `NO_PROXY`, with HTTP or SOCKS proxies (`socks5://`, `socks5h://`). Vendor WebSockets and Groq always use them. For `fetch`, the server and the `vxasr` CLI call the new `useProxyFromEnv()` at startup; library users call it themselves. It needs Node 26, or `NODE_USE_ENV_PROXY=1`.
+
+### Patch Changes
+
+- Updated dependencies [2ad4bae]
+- Updated dependencies [b03b192]
+  - vxasr@0.7.0
+
 ## 0.6.0
 
 ### Patch Changes

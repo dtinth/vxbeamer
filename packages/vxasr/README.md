@@ -8,7 +8,7 @@ Wraps several speech-recognition vendors behind one streaming interface, so they
 
 **`ASRProvider`** — a vendor+model behind a streaming session: `createSession(callbacks)` returns something you feed `sendAudio(chunk)` and then `finish()`. Callbacks report `onPartial` / `onFinal` / `onUsage` / `onEnd` / `onError`.
 
-**Model configuration** — a provider, a model, and its post-processing chain. This, not the provider, is the unit you select and compare: `qwen/qwen3-asr-flash-realtime` and `qwen/qwen3-asr-flash-realtime+groq` are two different things to evaluate, and they compete on equal terms.
+**Model configuration** — a provider, a model, and its post-processing chain. This, not the provider, is the unit you select and compare: `qwen/qwen3-asr-flash-realtime-2026-02-10` and `qwen/qwen3-asr-flash-realtime-2026-02-10+groq` are two different things to evaluate, and they compete on equal terms.
 
 **Audio format** — 16 kHz, 16-bit signed little-endian, mono. 32000 bytes per second. This is what the browser's AudioWorklet captures, so nothing needs resampling anywhere in the pipeline.
 
@@ -16,16 +16,22 @@ Wraps several speech-recognition vendors behind one streaming interface, so they
 
 Runs one configuration against an audio file — no server, no browser, no microphone. This is the fastest way to check that a newly wired adapter actually works.
 
+It comes with the package. Install it, then run it with Node:
+
 ```bash
+npm install vxasr
+
 # What can I run, and do I have the credentials?
-vxasr --list
+node node_modules/.bin/vxasr --list
 
-# Transcribe a file (credentials come from the environment)
-node --env-file=.env vxasr qwen/qwen3-asr-flash-realtime testdata/test-audio.bin
+# Transcribe a file (credentials come from the environment, here loaded from .env)
+node --env-file=.env node_modules/.bin/vxasr qwen/qwen3-asr-flash-realtime-2026-02-10 speech.wav
 ```
 
+Configuration ids are pinned to dated model versions, so copy one from `--list`. In this repository, `testdata/test-audio.bin` is a short test recording to try it on:
+
 ```
-qwen/qwen3-asr-flash-realtime — 9.22s of audio (raw), realtime
+qwen/qwen3-asr-flash-realtime-2026-02-10 — 9.22s of audio (raw), realtime
 project นี้เขียนด้วยภาษา TypeScript ใช้ framework ชื่อ Elysia โดย deploy ไปที่ Railway…
 
 84 partials in 9.46s

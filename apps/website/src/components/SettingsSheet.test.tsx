@@ -38,18 +38,3 @@ test("signed out, pairing is the only way in", async () => {
   // The Pair button waits for a link to be entered.
   expect(markup).toContain("disabled");
 });
-
-test("the desktop app pairs the same way", async () => {
-  vi.stubGlobal("localStorage", createStorage());
-  vi.stubGlobal("window", {
-    location: { origin: "https://example.com", pathname: "/" },
-    __TAURI__: {},
-  });
-
-  const { SettingsSheet } = await import("./SettingsSheet.tsx");
-  const markup = renderToStaticMarkup(<SettingsSheet open />);
-
-  expect(markup).toContain("Pair with a link");
-  expect(markup).not.toContain("Sign in with OIDC");
-  expect(markup).toContain("disabled");
-});

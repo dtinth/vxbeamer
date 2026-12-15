@@ -30,7 +30,7 @@ jobs:
 
       # The backend imports vxasr's built types, so type checking needs its
       # dist output. Only this package is built: `vp run -r build` is both
-      # unnecessary here and OOM-prone, and apps/desktop needs a Rust toolchain.
+      # unnecessary here and OOM-prone.
       - name: Build vxasr
         run: vp run vxasr#build
 

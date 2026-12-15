@@ -7,7 +7,6 @@ import {
   $sessionToken,
   $transcriptListMode,
   $visibleMessages,
-  markPendingLocalSwipe,
   TRANSCRIPT_LIST_LIMIT,
   type Message,
 } from "../store.ts";
@@ -112,7 +111,6 @@ function MessageCard({
   const triggerBeam = () => {
     // A local placeholder has no server-side counterpart to beam.
     if (message.connectionError) return;
-    markPendingLocalSwipe(message.id);
     void fetch(new URL(`/messages/${message.id}/swipe`, backendUrl).toString(), {
       method: "POST",
       headers: { Authorization: `Bearer ${authToken}` },

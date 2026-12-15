@@ -119,7 +119,7 @@ export function createMicrophoneSource(audioProcessing: AudioProcessingMode = "o
   return {
     async start(onChunk) {
       if (!isMicrophoneCaptureSupported()) {
-        throw new Error("Microphone access is not available in this desktop webview.");
+        throw new Error("Microphone access is not available in this browser.");
       }
 
       stream = await navigator.mediaDevices.getUserMedia({

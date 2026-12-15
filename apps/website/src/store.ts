@@ -1,5 +1,4 @@
 import { atom, computed } from "nanostores";
-import { handleDesktopSwipeBehavior, type DesktopSwipeBehavior } from "./desktop.ts";
 import { MemoStore, type FeedEvent, type Message, type SavedAudio } from "./core/MemoStore.ts";
 import {
   $retainedRecordings,
@@ -15,13 +14,11 @@ const SESSION_TOKEN_KEY = "vxbeamer_access_token";
 const REFRESH_TOKEN_KEY = "vxbeamer_refresh_token";
 const WAKE_LOCK_KEY = "vxbeamer_wake_lock";
 const AUDIO_PROCESSING_KEY = "vxbeamer_audio_processing";
-const DESKTOP_SWIPE_BEHAVIOR_KEY = "vxbeamer_desktop_swipe_behavior";
 const TRANSCRIPT_LIST_MODE_KEY = "vxbeamer_transcript_list_mode";
 const AUTO_COPY_KEY = "vxbeamer_auto_copy";
 const RECORDING_BUTTON_SIZE_KEY = "vxbeamer_recording_button_size";
 const TOKEN_CHECK_INTERVAL_SECONDS = 60; // Check every minute if we need to refresh
 // Keep locally triggered swipes pending long enough for the matching SSE echo to arrive.
-const PENDING_LOCAL_SWIPE_TIMEOUT_MS = 5000;
 const RECENT_SWIPE_EVENT_ID_TTL_MS = 30_000;
 
 interface AccessTokenPayload {
@@ -80,13 +77,6 @@ function loadAudioProcessingMode(): AudioProcessingMode {
 
 export const $audioProcessingMode = atom<AudioProcessingMode>(loadAudioProcessingMode());
 
-function loadDesktopSwipeBehavior(): DesktopSwipeBehavior {
-  const value = localStorage.getItem(DESKTOP_SWIPE_BEHAVIOR_KEY);
-  return value === "copy" || value === "paste" ? value : "none";
-}
-
-export const $desktopSwipeBehavior = atom<DesktopSwipeBehavior>(loadDesktopSwipeBehavior());
-
 /**
  * Copy a finished transcript to the clipboard without being asked.
  *
@@ -111,11 +101,6 @@ export function setWakeLockMode(mode: WakeLockMode): void {
 export function setAudioProcessingMode(mode: AudioProcessingMode): void {
   $audioProcessingMode.set(mode);
   localStorage.setItem(AUDIO_PROCESSING_KEY, mode);
-}
-
-export function setDesktopSwipeBehavior(mode: DesktopSwipeBehavior): void {
-  $desktopSwipeBehavior.set(mode);
-  localStorage.setItem(DESKTOP_SWIPE_BEHAVIOR_KEY, mode);
 }
 
 // How many transcripts the feed keeps on screen. "latest" trims to the newest
@@ -192,7 +177,6 @@ export const $lastSwipedMessage = atom<{ messageId: string; key: number } | null
 export const $sseStatus = atom<"disconnected" | "connecting" | "connected">("disconnected");
 
 let swipeAnimationCounter = 0;
-const pendingLocalSwipes = new Set<string>();
 const recentSwipeEventIds = new Map<string, number>();
 
 function pruneRecentSwipeEventIds(now: number): void {
@@ -249,11 +233,6 @@ export function markLiveRecording(referenceId: string): void {
 /** Dismiss a memo that has no server message: its error bubble and its saved audio. */
 export function forgetLocalRecording(referenceId: string): void {
   memoStore.forget(referenceId);
-}
-
-export function markPendingLocalSwipe(messageId: string): void {
-  pendingLocalSwipes.add(messageId);
-  setTimeout(() => pendingLocalSwipes.delete(messageId), PENDING_LOCAL_SWIPE_TIMEOUT_MS);
 }
 
 let refreshTimer: ReturnType<typeof setTimeout> | null = null;
@@ -370,15 +349,7 @@ export function applySSEEvent(raw: unknown, sseEventId?: string): void {
       if ((recentSwipeEventIds.get(swipeEventId) ?? 0) > now) return;
       recentSwipeEventIds.set(swipeEventId, now + RECENT_SWIPE_EVENT_ID_TTL_MS);
     }
-    const isLocalSwipe = pendingLocalSwipes.delete(event.message.id);
     swipeAnimationCounter += 1;
     $lastSwipedMessage.set({ messageId: event.message.id, key: swipeAnimationCounter });
-    if (!isLocalSwipe) {
-      const text =
-        event.message.final ??
-        event.message.partial ??
-        (event.message.status === "recording" ? "" : (event.message.error ?? ""));
-      void handleDesktopSwipeBehavior($desktopSwipeBehavior.get(), text);
-    }
   }
 }

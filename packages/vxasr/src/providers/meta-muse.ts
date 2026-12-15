@@ -1,4 +1,4 @@
-import WebSocket from "ws";
+import { openWebSocket } from "../proxy.ts";
 import type { ASRCreateSessionOptions, ASRProvider, ASRSession } from "../asr.ts";
 import { BYTES_PER_SECOND } from "../audio.ts";
 import { createBufferedSocketSession } from "./bufferedSocketSession.ts";
@@ -43,7 +43,7 @@ export function createMetaMuseProvider(config: MetaMuseProviderConfig): ASRProvi
 
   return {
     createSession(callbacks: ASRCreateSessionOptions): ASRSession {
-      const ws = new WebSocket(config.baseUrl ?? "wss://api.meta.ai/v1/asr/realtime");
+      const ws = openWebSocket(config.baseUrl ?? "wss://api.meta.ai/v1/asr/realtime");
 
       let totalBytesSent = 0;
 

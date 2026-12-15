@@ -1,4 +1,4 @@
-import WebSocket from "ws";
+import { openWebSocket } from "../proxy.ts";
 import type { ASRCreateSessionOptions, ASRProvider, ASRSession } from "../asr.ts";
 import { BYTES_PER_SECOND, SAMPLE_RATE } from "../audio.ts";
 import { LinearResampler } from "../resample.ts";
@@ -57,7 +57,7 @@ export function createOpenAIProvider(config: OpenAIProviderConfig): ASRProvider 
 
   return {
     createSession(callbacks: ASRCreateSessionOptions): ASRSession {
-      const ws = new WebSocket(url, {
+      const ws = openWebSocket(url, {
         headers: { Authorization: `Bearer ${config.apiKey}` },
       });
 

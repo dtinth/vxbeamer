@@ -7,7 +7,7 @@ import { getConnInfo } from "@hono/node-server/conninfo";
 import QRCode from "qrcode";
 import { createNodeWebSocket } from "@hono/node-ws";
 import type { WSContext, WSMessageReceive } from "hono/ws";
-import type { ASRSession } from "vxasr";
+import { useProxyFromEnv, type ASRSession } from "vxasr";
 import { createConfigurationSelector } from "./asr.ts";
 import { createIdleWatchdog, type IdleWatchdog } from "./idleWatchdog.ts";
 import { isStopMessage, readAudioFrame } from "./wsFrame.ts";
@@ -46,6 +46,10 @@ const apiKeys = new Map(
       return [entry.slice(colonIdx + 1), entry.slice(0, colonIdx)] as const;
     }),
 );
+// Outbound calls (vendors, OIDC discovery, the webhook) honour HTTPS_PROXY,
+// HTTP_PROXY, ALL_PROXY and NO_PROXY, including socks5:// proxies.
+const outboundProxy = useProxyFromEnv();
+if (outboundProxy) console.log(`Outbound connections go through ${outboundProxy}`);
 const webhookUrl = process.env.WEBHOOK_URL ?? "";
 // Where pairing links point. Behind a proxy the request's own origin can be the
 // internal one, so a deployment can say what clients should be given instead.

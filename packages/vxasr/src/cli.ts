@@ -9,6 +9,7 @@ import { readFileSync } from "node:fs";
 import { BYTES_PER_SECOND, readPcm } from "./audio.ts";
 import { createDefaultConfigurationCatalogue } from "./builtin.ts";
 import type { UsageRecord } from "./asr.ts";
+import { useProxyFromEnv } from "./proxy.ts";
 
 /** 100 ms of audio — the packet size vendors ask for. */
 const CHUNK_SIZE = BYTES_PER_SECOND / 10;
@@ -30,6 +31,9 @@ Options:
                       so realtime costs no more. Use only to probe this.
   --quiet             Print only the final transcript
   -h, --help          Show this help
+
+Outbound connections honour HTTPS_PROXY, HTTP_PROXY, ALL_PROXY and NO_PROXY,
+including socks5:// and socks5h:// proxies.
 
 Credentials come from the environment. To use a .env file:
   node --env-file=.env ... vxasr <configuration-id> <audio-file>
@@ -168,4 +172,5 @@ export async function main(argv: readonly string[]): Promise<number> {
   return transcribe(positional[0]!, positional[1]!, { fast, quiet });
 }
 
+useProxyFromEnv();
 process.exitCode = await main(process.argv.slice(2));

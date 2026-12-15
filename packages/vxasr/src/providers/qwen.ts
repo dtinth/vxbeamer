@@ -1,4 +1,4 @@
-import WebSocket from "ws";
+import { openWebSocket } from "../proxy.ts";
 import type { ASRCreateSessionOptions, ASRProvider, ASRSession } from "../asr.ts";
 import { BYTES_PER_SECOND } from "../audio.ts";
 import { createBufferedSocketSession } from "./bufferedSocketSession.ts";
@@ -17,7 +17,7 @@ export function createQwenProvider(config: QwenProviderConfig): ASRProvider {
   return {
     createSession(callbacks: ASRCreateSessionOptions): ASRSession {
       const url = `${config.baseUrl ?? "wss://dashscope-intl.aliyuncs.com/api-ws/v1/realtime"}?model=${config.model ?? "qwen3-asr-flash-realtime"}`;
-      const ws = new WebSocket(url, {
+      const ws = openWebSocket(url, {
         headers: {
           Authorization: `Bearer ${config.apiKey}`,
           "OpenAI-Beta": "realtime=v1",

@@ -1,4 +1,4 @@
-import WebSocket from "ws";
+import { openWebSocket } from "../proxy.ts";
 import { randomUUID } from "crypto";
 import type { ASRCreateSessionOptions, ASRProvider, ASRSession } from "../asr.ts";
 import { BYTES_PER_SECOND } from "../audio.ts";
@@ -126,7 +126,7 @@ export function createBytePlusProvider(config: BytePlusProviderConfig): ASRProvi
 
   return {
     createSession(callbacks: ASRCreateSessionOptions): ASRSession {
-      const ws = new WebSocket(url, {
+      const ws = openWebSocket(url, {
         headers: {
           "X-Api-Key": config.apiKey,
           "X-Api-Resource-Id": config.resourceId ?? "volc.seedasr.sauc.duration",

@@ -31,9 +31,7 @@ This is the first event on every connection. It holds every message the server h
 ```json
 {
   "type": "snapshot",
-  "messages": [
-    /* message objects */
-  ]
+  "messages": [/* message objects */]
 }
 ```
 
@@ -44,9 +42,7 @@ A recording socket opened, and its message was created. The message has `status:
 ```json
 {
   "type": "created",
-  "message": {
-    /* message object */
-  }
+  "message": {/* message object */}
 }
 ```
 
@@ -63,9 +59,7 @@ The event carries the **whole message** as it is now. So replace the client's co
 ```json
 {
   "type": "updated",
-  "message": {
-    /* message object */
-  }
+  "message": {/* message object */}
 }
 ```
 
@@ -88,9 +82,7 @@ Someone swiped a message to send it to integrations. See {doc}`messages`.
 {
   "type": "swiped",
   "eventId": "…",
-  "message": {
-    /* message object */
-  }
+  "message": {/* message object */}
 }
 ```
 

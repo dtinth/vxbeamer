@@ -24,8 +24,8 @@ jobs:
       # `vp` drive older project dependencies, which fails with napi errors.
       - uses: voidzero-dev/setup-vp@v1
         with:
-          version: "0.2.4"
-          node-version: "24"
+          version: "1.10.0"
+          node-version: "26"
           cache: true
 
       # The backend imports vxasr's built types, so type checking needs its

@@ -193,7 +193,7 @@ function MessageCard({
     const el = bubbleRef.current;
     if (!el) return;
     el.classList.remove("message-bubble-copy-bounce");
-    void el.offsetWidth;
+    el.offsetWidth;
     el.classList.add("message-bubble-copy-bounce");
   };
 
@@ -245,7 +245,7 @@ function MessageCard({
     el.style.transition = "none";
     el.style.transform = "scaleX(0)";
     el.style.opacity = "1";
-    void el.offsetWidth;
+    el.offsetWidth;
     el.style.transition = `transform ${DRAG_CHARGE_MS}ms linear, opacity 120ms ease-out`;
     el.style.transform = "scaleX(1)";
   };

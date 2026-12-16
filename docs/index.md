@@ -44,8 +44,8 @@ Pick the one that sounds like you.
 {doc}`Running a server <server/index>`
 : You want to host vxbeamer for yourself, or for people you know.
 
-{doc}`Building a client <protocol/index>`
-: You want your own code to send audio to a vxbeamer server, or to act on its transcripts.
+{doc}`Integrating with vxbeamer <integrate/index>`
+: You want your transcripts to reach your computer or your own code. Beam them to your clipboard, or build your own client.
 
 {doc}`Models <models/index>`
 : You want to know which speech-recognition models vxbeamer can use, and how they compare.
@@ -70,10 +70,10 @@ server/index
 ```
 
 ```{toctree}
-:caption: Build a client
+:caption: Integrate
 :maxdepth: 2
 
-protocol/index
+integrate/index
 ```
 
 ```{toctree}

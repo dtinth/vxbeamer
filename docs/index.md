@@ -20,13 +20,16 @@ This project is primarily for personal use and is not designed to be particularl
 :alt: vxbeamer architecture diagram including desktop app
 ```
 
-vxbeamer has four parts:
+vxbeamer has five parts:
 
 - **The server** (`apps/backend`) does the transcribing.
   - You host it yourself. There's no public instance.
 - **The web app** (`apps/website`) records your voice and shows the transcripts.
   - There's one hosted copy, at [vxbeamer.vercel.app](https://vxbeamer.vercel.app).
   - It connects to whichever server you pair it with.
+- **The Android app** (`apps/watch`) records from an Android phone, or from a Wear OS watch.
+  - It does the same job as the web app.
+  - See {doc}`use/android`.
 - **The models** are speech-recognition models from several vendors.
   - We try them against each other.
   - A server can offer several of them.

@@ -7,9 +7,13 @@ You use vxbeamer through its web app, at [vxbeamer.vercel.app](https://vxbeamer.
 - It works in any modern browser.
 - You can add it to your phone's home screen.
 
+On Android, you can also use {doc}`the Android app <android>`.
+
 ```{image} ../images/web-app.png
 :alt: The vxbeamer web app
 ```
+
+(usage-access)=
 
 ## Getting access
 
@@ -33,6 +37,8 @@ To connect, you need a pairing link from that server:
    - So only continue if you know it.
 
 Want to pair another device? Get a new link. Each link works once.
+
+(usage-recording)=
 
 ## Recording
 
@@ -70,3 +76,12 @@ Deleting a transcript deletes two things:
 Does the server offer more than one model? Then you can replay a recording through several of them and compare the results.
 
 If one did a better job, pick it. Its transcript replaces the original.
+
+## More
+
+```{toctree}
+:maxdepth: 2
+
+settings
+android
+```

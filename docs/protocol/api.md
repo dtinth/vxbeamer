@@ -3,10 +3,11 @@
 These are all the routes the server answers.
 
 - The server listens on port 8787 by default. Set `PORT` to change it.
-- Every route needs an access token, except `/healthz`, `/auth/*` and the `/pair` page. See {doc}`session`.
+- Every route needs an access token, except `/`, `/healthz`, `/auth/*` and the `/pair` page. See {doc}`session`.
 
 | Method      | Path                   | Description                                                               | Details                  |
 | ----------- | ---------------------- | ------------------------------------------------------------------------- | ------------------------ |
+| `GET`       | `/`                    | Redirects to `/pair`                                                      |                          |
 | `GET`       | `/healthz`             | Health check                                                              |                          |
 | `GET`       | `/auth/config`         | OIDC settings the `/pair` page signs in with                              |                          |
 | `POST`      | `/auth/session`        | Exchange an OIDC `id_token` for access and refresh tokens                 | {doc}`session`           |

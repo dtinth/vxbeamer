@@ -22,7 +22,8 @@ There's no public server. So you can either:
 
 To connect, you need a pairing link from that server:
 
-1. Open `https://<the-server>/pair` and sign in.
+1. Open the server's address, like `https://<the-server>`, and sign in.
+   - It takes you to the pairing page, `/pair`.
    - If someone else runs the server, they can tell you the address and how to sign in.
 2. The page shows a pairing link and a QR code. They're valid for two minutes.
 3. In the web app, open **Settings** (⚙️). Then either:

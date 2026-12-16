@@ -24,7 +24,8 @@ There's no public server. So you can either:
 
 To connect, you need a pairing link from that server:
 
-1. Open `https://<the-server>/pair` and sign in.
+1. Open the server's address, like `https://<the-server>`, and sign in.
+   - It takes you to the pairing page, `/pair`.
    - If someone else runs the server, they can tell you the address and how to sign in.
 2. The page shows a pairing link and a QR code. They're valid for two minutes.
 3. In the web app, open **Settings** (⚙️). Then either:
@@ -35,6 +36,14 @@ To connect, you need a pairing link from that server:
    - So only continue if you know it.
 
 Want to pair another device? Get a new link. Each link works once.
+
+Signed out, or your session ran out?
+
+- The app remembers the last server you paired with.
+- In **Settings**, tap **Get a new pairing link from** that server.
+  - It opens the server's pairing page.
+- Then pair again with the new link, as above.
+  - The same server won't ask you to confirm it again.
 
 (usage-recording)=
 

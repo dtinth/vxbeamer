@@ -55,7 +55,8 @@ Put it behind a reverse proxy. The proxy should terminate HTTPS and forward WebS
 2. Point `OIDC_DISCOVERY_URL` and `OIDC_CLIENT_ID` at your identity provider.
    - Register `https://<your-server>/pair` with it as a redirect URI. See {doc}`sign-in`.
 3. Check that `https://<your-server>/healthz` answers `{"ok":true}`.
-4. Open `https://<your-server>/pair` and sign in.
+4. Open `https://<your-server>` and sign in.
+   - It redirects to the pairing page, `/pair`.
    - Then pair the web app with the link it shows. See {doc}`../use/index`.
 
 Every setting is an environment variable. The full list is on the {doc}`configuration` page.

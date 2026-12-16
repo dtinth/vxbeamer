@@ -96,6 +96,9 @@ When the web app is paired, this shows:
 
 When the web app isn't paired, this part shows **Pair with a link** instead.
 
+- If you were paired before, it also shows **Get a new pairing link from** your last server.
+  - It opens that server's pairing page. See {ref}`getting access <usage-access>`.
+
 ## Refresh app
 
 Reloads the web app. Use it to pick up a new version of the web app.

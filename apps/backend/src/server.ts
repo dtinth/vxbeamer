@@ -255,6 +255,11 @@ function callerKey(c: Context): string {
   }
 }
 
+// The server has no home page of its own; its one human-facing page is
+// `/pair`. A redirect rather than serving it here keeps one canonical URL,
+// matching the `/pair` redirect URI registered with the identity provider.
+app.get("/", (c) => c.redirect("/pair"));
+
 app.get("/pair", (c) => {
   c.header("Cache-Control", "no-store");
   c.header("Referrer-Policy", "no-referrer");

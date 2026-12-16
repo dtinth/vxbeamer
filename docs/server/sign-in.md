@@ -44,7 +44,8 @@ The provider must do these five things:
 
 Clients don't sign in themselves. They pair:
 
-1. Open `https://<your-server>/pair` in any browser and sign in.
+1. Open `https://<your-server>` in any browser and sign in.
+   - It redirects to the `/pair` page.
 2. The page shows a one-time pairing link and its QR code.
 3. In the client, paste the link or scan the QR code.
    - In the web app, both are in Settings. See {doc}`../use/index`.

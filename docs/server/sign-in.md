@@ -36,7 +36,10 @@ The provider must do these five things:
    - Anyone the provider signs in can use the server.
    - Each person (each `sub`) gets their own separate set of messages.
 
-[Authentik](https://goauthentik.io) meets all of these. It's a self-hosted, open-source identity provider.
+These self-hosted, open-source identity providers meet all of these:
+
+- [Authentik](https://goauthentik.io)
+- [Zitadel](https://zitadel.com)
 
 (pairing-a-client)=
 

@@ -9,9 +9,14 @@ Open **Settings** (⚙️) in the web app to change these.
 
 Keeps the screen on, so the phone doesn't go to sleep.
 
-- **Off**: the screen sleeps as usual. This is the default.
-- **On while recording**: the screen stays on until you stop recording.
-- **Always on**: the screen stays on while the web app is open.
+Off
+: The screen sleeps as usual. This is the default.
+
+On while recording
+: The screen stays on until you stop recording.
+
+Always on
+: The screen stays on while the web app is open.
 
 The label next to the setting shows whether the lock is **Active** now.
 
@@ -24,8 +29,11 @@ The label next to the setting shows whether the lock is **Active** now.
 
 Lets the browser clean up the microphone input before it's sent.
 
-- **On**: the browser uses noise suppression, echo cancellation and automatic gain control. This is the default.
-- **Off**: the server gets the raw microphone input.
+On
+: The browser uses noise suppression, echo cancellation and automatic gain control. This is the default.
+
+Off
+: The server gets the raw microphone input.
 
 Try **Off** if quiet words get cut, or if the browser changes your voice too much.
 
@@ -33,8 +41,11 @@ Try **Off** if quiet words get cut, or if the browser changes your voice too muc
 
 Copies each transcript to the clipboard when it finishes.
 
-- **Off**: nothing is copied unless you tap a transcript. This is the default.
-- **Copy my transcripts when they finish**: each finished transcript is copied.
+Off
+: Nothing is copied unless you tap a transcript. This is the default.
+
+Copy my transcripts when they finish
+: Each finished transcript is copied.
 
 It only copies recordings made on this device.
 
@@ -47,8 +58,11 @@ Holding Space always copies when you let go, whatever this is set to.
 
 How many transcripts the list shows.
 
-- **Show all**: every transcript. This is the default.
-- **Latest 10 only**: only the 10 newest.
+Show all
+: Every transcript. This is the default.
+
+Latest 10 only
+: Only the 10 newest.
 
 It only changes what's on the screen. Nothing is deleted.
 
@@ -56,9 +70,15 @@ It only changes what's on the screen. Nothing is deleted.
 
 The size of the record button.
 
-- **Default**: the large button.
-- **Small**: a smaller button, so more of the list fits on the screen.
-- **Hidden**: no button.
+Default
+: The large button.
+
+Small
+: A smaller button, so more of the list fits on the screen.
+
+Hidden
+: No button.
+
   - Use this when the web app is only there to show transcripts, for example on a second screen.
   - Keyboard shortcuts still work. See {ref}`recording <usage-recording>`.
   - The wake lock keeps working too.

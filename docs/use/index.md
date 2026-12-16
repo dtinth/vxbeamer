@@ -7,8 +7,6 @@ You use vxbeamer through its web app, at [vxbeamer.vercel.app](https://vxbeamer.
 - It works in any modern browser.
 - You can add it to your phone's home screen.
 
-On Android, you can also use {doc}`the Android app <android>`.
-
 ```{image} ../images/web-app.png
 :alt: The vxbeamer web app
 ```
@@ -83,6 +81,5 @@ If one did a better job, pick it. Its transcript replaces the original.
 :maxdepth: 2
 
 settings
-android
 beaming
 ```

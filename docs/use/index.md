@@ -47,7 +47,7 @@ Want to pair another device? Get a new link. Each link works once.
 - Swipe it right to beam it to your integrations.
   - For example, a script on your computer that copies it. See {doc}`../integrate/beaming`.
 
-On a computer, you can use keyboard shortcuts too. They don't work while you're typing in a text field.
+On a computer, you can use keyboard shortcuts too.
 
 - `r` starts and stops recording.
 - `c` copies the latest finished transcript.

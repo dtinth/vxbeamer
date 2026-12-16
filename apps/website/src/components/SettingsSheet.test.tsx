@@ -38,3 +38,25 @@ test("signed out, pairing is the only way in", async () => {
   // The Pair button waits for a link to be entered.
   expect(markup).toContain("disabled");
 });
+
+test("signed out of a remembered server, it offers that server's pair page", async () => {
+  vi.stubGlobal("localStorage", createStorage({ vxbeamer_backend_url: "https://vx.example.com" }));
+  vi.stubGlobal("window", { location: { origin: "https://example.com", pathname: "/" } });
+
+  const { SettingsSheet } = await import("./SettingsSheet.tsx");
+  const markup = renderToStaticMarkup(<SettingsSheet open />);
+
+  expect(markup).toContain('href="https://vx.example.com/pair"');
+  expect(markup).toContain("Get a new pairing link from");
+  expect(markup).toContain("Pair with a link");
+});
+
+test("with no server remembered, there is no pair page to offer", async () => {
+  vi.stubGlobal("localStorage", createStorage());
+  vi.stubGlobal("window", { location: { origin: "https://example.com", pathname: "/" } });
+
+  const { SettingsSheet } = await import("./SettingsSheet.tsx");
+  const markup = renderToStaticMarkup(<SettingsSheet open />);
+
+  expect(markup).not.toContain("Get a new pairing link");
+});

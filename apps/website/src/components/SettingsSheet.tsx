@@ -23,7 +23,13 @@ import {
   type TranscriptListMode,
   type WakeLockMode,
 } from "../store.ts";
-import { parsePairingLink, redeemPairingCode, scanQrCode, type PairingLink } from "../pairing.ts";
+import {
+  getPairPageUrl,
+  parsePairingLink,
+  redeemPairingCode,
+  scanQrCode,
+  type PairingLink,
+} from "../pairing.ts";
 import { SettingsIcon } from "./SettingsIcon.tsx";
 
 export interface SettingsSheetProps {
@@ -46,6 +52,7 @@ export function SettingsSheet({ open: controlledOpen, onOpenChange }: SettingsSh
   const [pairing, setPairing] = useState(false);
   const [pairError, setPairError] = useState<string | null>(null);
   const [pendingLink, setPendingLink] = useState<PairingLink | null>(null);
+  const pairPageUrl = getPairPageUrl(backendUrl);
   const open = controlledOpen ?? uncontrolledOpen;
   const setOpen = onOpenChange ?? setUncontrolledOpen;
 
@@ -245,6 +252,19 @@ export function SettingsSheet({ open: controlledOpen, onOpenChange }: SettingsSh
             </>
           ) : (
             <>
+              {pairPageUrl && (
+                // Signed out of a server this app already knows (usually an
+                // expired session): one tap gets a fresh link from it.
+                <a
+                  href={pairPageUrl.toString()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full py-3 rounded-xl bg-(--m3-secondary-container) text-(--m3-on-secondary-container) text-sm font-medium text-center transition-colors hover:brightness-105"
+                >
+                  Get a new pairing link from{" "}
+                  <span className="font-mono break-all">{pairPageUrl.host}</span>
+                </a>
+              )}
               <div className="space-y-1.5">
                 <span className="text-xs font-medium text-(--m3-on-surface-variant) uppercase tracking-wider">
                   Pair with a link

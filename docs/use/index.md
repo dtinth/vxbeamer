@@ -35,6 +35,14 @@ To connect, you need a pairing link from that server:
 
 Want to pair another device? Get a new link. Each link works once.
 
+Signed out, or your session ran out?
+
+- The app remembers the last server you paired with.
+- In **Settings**, tap **Get a new pairing link from** that server.
+  - It opens the server's pairing page.
+- Then pair again with the new link, as above.
+  - The same server won't ask you to confirm it again.
+
 ## Recording
 
 - Tap the record button to start. Tap it again to stop.

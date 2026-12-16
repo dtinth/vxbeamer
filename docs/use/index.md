@@ -47,7 +47,7 @@ Want to pair another device? Get a new link. Each link works once.
 - Tap a transcript to copy it.
 - Swipe a transcript left to delete it.
 - Swipe it right to beam it to your integrations.
-  - For example, a script on your computer that pastes it.
+  - For example, a script on your computer that copies it. See {doc}`beaming`.
 
 On a computer, you can use keyboard shortcuts too. They don't work while you're typing in a text field.
 
@@ -84,4 +84,5 @@ If one did a better job, pick it. Its transcript replaces the original.
 
 settings
 android
+beaming
 ```

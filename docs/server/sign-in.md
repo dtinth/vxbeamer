@@ -57,6 +57,8 @@ A few things about the link:
 - Codes are valid for two minutes, and work once.
 - Codes are kept in memory. So a server running several instances would need to share them.
 
+(api-keys)=
+
 ## API keys
 
 For scripts, set `API_KEYS` to `<sub>:<key>` pairs, separated by commas:

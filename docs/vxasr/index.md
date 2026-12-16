@@ -1,5 +1,5 @@
 ```{include} ../../packages/vxasr/README.md
-
+:end-line: 6
 ```
 
 ```{toctree}
@@ -7,4 +7,8 @@
 :maxdepth: 2
 
 library
+```
+
+```{include} ../../packages/vxasr/README.md
+:start-line: 6
 ```

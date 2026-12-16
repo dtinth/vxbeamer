@@ -11,6 +11,19 @@ It's for anyone writing their own client, or an integration that acts on transcr
 
 Start with {doc}`session`. For a list of every route, see {doc}`api`.
 
+```{toctree}
+:hidden:
+:maxdepth: 2
+
+session
+recording
+events
+messages
+evaluation
+webhook
+api
+```
+
 ## The three channels
 
 A client uses three channels. Each one carries traffic in one direction.
@@ -89,17 +102,4 @@ Only a `deleted` event, received while connected, means a person deleted it.
 - {doc}`evaluation`
 - {doc}`webhook`
 - {doc}`api`
-```
-
-```{toctree}
-:hidden:
-:maxdepth: 2
-
-session
-recording
-events
-messages
-evaluation
-webhook
-api
 ```

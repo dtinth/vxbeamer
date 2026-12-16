@@ -77,11 +77,12 @@ Small
 : A smaller button, so more of the list fits on the screen.
 
 Hidden
-: No button.
+: No button. Use this when the web app is only there to show transcripts, for example on a second screen.
 
-  - Use this when the web app is only there to show transcripts, for example on a second screen.
-  - Keyboard shortcuts still work. See {ref}`recording <usage-recording>`.
-  - The wake lock keeps working too.
+With the button hidden, the rest still works:
+
+- Keyboard shortcuts. See {ref}`recording <usage-recording>`.
+- The wake lock.
 
 ## Signed in
 

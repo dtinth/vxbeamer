@@ -11,6 +11,8 @@ You use vxbeamer through its web app, at [vxbeamer.vercel.app](https://vxbeamer.
 :alt: The vxbeamer web app
 ```
 
+(usage-access)=
+
 ## Getting access
 
 The web app doesn't transcribe anything by itself. It connects to a vxbeamer server, and the server does the work.
@@ -43,6 +45,8 @@ Signed out, or your session ran out?
 - Then pair again with the new link, as above.
   - The same server won't ask you to confirm it again.
 
+(usage-recording)=
+
 ## Recording
 
 - Tap the record button to start. Tap it again to stop.
@@ -50,9 +54,9 @@ Signed out, or your session ran out?
 - Tap a transcript to copy it.
 - Swipe a transcript left to delete it.
 - Swipe it right to beam it to your integrations.
-  - For example, a script on your computer that pastes it.
+  - For example, a script on your computer that copies it. See {doc}`../integrate/beaming`.
 
-On a computer, you can use keyboard shortcuts too. They don't work while you're typing in a text field.
+On a computer, you can use keyboard shortcuts too.
 
 - `r` starts and stops recording.
 - `c` copies the latest finished transcript.
@@ -79,3 +83,11 @@ Deleting a transcript deletes two things:
 Does the server offer more than one model? Then you can replay a recording through several of them and compare the results.
 
 If one did a better job, pick it. Its transcript replaces the original.
+
+## More
+
+```{toctree}
+:maxdepth: 2
+
+settings
+```

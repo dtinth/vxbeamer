@@ -36,7 +36,10 @@ The provider must do these five things:
    - Anyone the provider signs in can use the server.
    - Each person (each `sub`) gets their own separate set of messages.
 
-[Authentik](https://goauthentik.io) meets all of these. It's a self-hosted, open-source identity provider.
+These self-hosted, open-source identity providers meet all of these:
+
+- [Authentik](https://goauthentik.io)
+- [Zitadel](https://zitadel.com)
 
 (pairing-a-client)=
 
@@ -57,6 +60,8 @@ A few things about the link:
 - The client redeems the code for its own session.
 - Codes are valid for two minutes, and work once.
 - Codes are kept in memory. So a server running several instances would need to share them.
+
+(api-keys)=
 
 ## API keys
 

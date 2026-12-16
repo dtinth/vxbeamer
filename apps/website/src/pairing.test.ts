@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from "vite-plus/test";
-import { parsePairingLink, redeemPairingCode } from "./pairing.ts";
+import { getPairPageUrl, parsePairingLink, redeemPairingCode } from "./pairing.ts";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -58,4 +58,10 @@ test("a refused code reports the backend's reason", async () => {
   await expect(redeemPairingCode("https://vx.example.com", "5FSW5KA3MS7B")).rejects.toThrow(
     "Invalid or expired code",
   );
+});
+
+test("the pair page of a remembered backend", () => {
+  expect(getPairPageUrl("https://vx.example.com")?.toString()).toBe("https://vx.example.com/pair");
+  expect(getPairPageUrl("")).toBeNull();
+  expect(getPairPageUrl("not a url")).toBeNull();
 });

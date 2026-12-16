@@ -27,6 +27,19 @@ export function parsePairingLink(input: string): PairingLink | null {
   return { backendUrl: url.origin, code };
 }
 
+/**
+ * The `/pair` page of the backend this app last paired with, where a new link
+ * can be had once the session is gone. `null` when no backend is remembered.
+ */
+export function getPairPageUrl(backendUrl: string): URL | null {
+  if (!backendUrl) return null;
+  try {
+    return new URL("/pair", backendUrl);
+  } catch {
+    return null;
+  }
+}
+
 export async function redeemPairingCode(
   backendUrl: string,
   code: string,

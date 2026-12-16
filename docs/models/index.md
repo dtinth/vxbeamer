@@ -8,6 +8,12 @@ Trying out speech-recognition models is at the heart of vxbeamer.
 
 So there's never a final answer to "which model is best". This section covers the models vxbeamer can use, and what we've learned from testing them.
 
+```{toctree}
+:hidden:
+
+configurations
+```
+
 ## A configuration is what you pick
 
 You don't pick a model directly. You pick a **model configuration**. It has three parts:
@@ -48,9 +54,3 @@ Models are pinned to a dated version whenever the vendor offers one.
 
 {doc}`configurations`
 : Every configuration, the credentials it needs, and how they compare.
-
-```{toctree}
-:hidden:
-
-configurations
-```

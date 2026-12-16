@@ -11,6 +11,15 @@ You use vxbeamer through its web app, at [vxbeamer.vercel.app](https://vxbeamer.
 :alt: The vxbeamer web app
 ```
 
+To change how the web app behaves, see {doc}`settings`.
+
+```{toctree}
+:hidden:
+:maxdepth: 2
+
+settings
+```
+
 (usage-access)=
 
 ## Getting access
@@ -83,11 +92,3 @@ Deleting a transcript deletes two things:
 Does the server offer more than one model? Then you can replay a recording through several of them and compare the results.
 
 If one did a better job, pick it. Its transcript replaces the original.
-
-## More
-
-```{toctree}
-:maxdepth: 2
-
-settings
-```

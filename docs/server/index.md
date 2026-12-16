@@ -12,6 +12,16 @@ There's no public instance. To use vxbeamer, you need access to someone's server
 
 Once it runs, you pair the web app with it, and any other client you use. Nothing else needs to be installed.
 
+```{toctree}
+:hidden:
+:maxdepth: 2
+
+sign-in
+models
+configuration
+operating
+```
+
 ## What you need
 
 - **A speech-recognition vendor key.**
@@ -60,13 +70,3 @@ Put it behind a reverse proxy. The proxy should terminate HTTPS and forward WebS
    - Then pair the web app with the link it shows. See {doc}`../use/index`.
 
 Every setting is an environment variable. The full list is on the {doc}`configuration` page.
-
-```{toctree}
-:hidden:
-:maxdepth: 2
-
-sign-in
-models
-configuration
-operating
-```

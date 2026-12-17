@@ -3,3 +3,5 @@ title = "vxbeamer"
 author = "Thai Pangsakulyanont"
 version = "packages/vxasr/package.json"
 genindex = true
+# Architecture decision records are for people working on the code, not docs readers.
+exclude = ["adr/**"]

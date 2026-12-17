@@ -24,9 +24,6 @@ Pick the part that sounds like you.
 {doc}`The vxasr library <vxasr/index>`
 : You want vxbeamer's speech-recognition clients in another project, without the server.
 
-{doc}`Decisions <adr/index>`
-: Why vxbeamer is built the way it is.
-
 The code lives at [dtinth/vxbeamer](https://github.com/dtinth/vxbeamer).
 
 ```{toctree}
@@ -39,5 +36,4 @@ server/index
 integrate/index
 models/index
 vxasr/index
-adr/index
 ```

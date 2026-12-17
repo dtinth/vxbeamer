@@ -34,8 +34,6 @@ Models are pinned to a dated version whenever the vendor offers one.
 - That way, a configuration can't start giving different results on its own.
 - It only changes when we change the code.
 
-{doc}`../adr/0001-model-configuration-is-the-unit` explains why it works this way.
-
 ## From a vendor to your phone
 
 1. **Wired in.** Each vendor becomes a provider in `vxasr`.

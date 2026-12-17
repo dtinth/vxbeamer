@@ -1,5 +1,15 @@
 # backend
 
+## 0.8.0
+
+### Minor Changes
+
+- d111aa3: The server's root address now redirects to the pairing page, so people can open `https://<your-server>` instead of typing `/pair`.
+
+### Patch Changes
+
+- vxasr@0.8.0
+
 ## 0.7.0
 
 ### Minor Changes

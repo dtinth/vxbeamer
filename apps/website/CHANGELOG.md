@@ -1,5 +1,15 @@
 # website
 
+## 0.8.0
+
+### Minor Changes
+
+- 4680bc1: Signed out of a server the app already knows, usually because the session ran out, Settings now offers "Get a new pairing link from" that server. It opens the server's pairing page, so getting back in doesn't need its address.
+
+### Patch Changes
+
+- vxasr@0.8.0
+
 ## 0.7.0
 
 ### Minor Changes
